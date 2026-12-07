@@ -22,7 +22,7 @@ module.exports = {
 					orange: '#ff884d',
 					yellow: '#e6c85c',
 					selection: '#070e4f',
-					cursor: '#ff4d4d',
+					cursor: '#ff4d4d'
 				},
 				// Semantic aliases
 				card: 'var(--card)',
@@ -37,7 +37,7 @@ module.exports = {
 				'mode-insert': 'var(--mode-insert)',
 				'mode-visual': 'var(--mode-visual)',
 				'mode-command': 'var(--mode-command)',
-				'mode-replace': 'var(--mode-replace)',
+				'mode-replace': 'var(--mode-replace)'
 			},
 			fontFamily: {
 				defaultMono: [...fontFamily.mono],
