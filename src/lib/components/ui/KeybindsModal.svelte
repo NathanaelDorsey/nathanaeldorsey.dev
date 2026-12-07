@@ -16,6 +16,7 @@
 	});
 
 	function handleKeydown(e: KeyboardEvent) {
+		if (!$keybindsStore.isOpen) return;
 		if (e.key === 'Escape' || e.key === 'q') {
 			e.preventDefault();
 			keybindsStore.close();
