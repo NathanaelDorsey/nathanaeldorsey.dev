@@ -39,7 +39,7 @@
 			icon: Globe,
 			hoverClass:
 				'group-hover:text-spider-blue group-focus/link:text-spider-blue',
-			href: 'https://overview.nathanaeldorsey.pages.dev/',
+			href: '/overview',
 			external: true
 		},
 		{
