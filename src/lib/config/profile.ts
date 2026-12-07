@@ -24,6 +24,7 @@ export const keybinds = {
 		{ keys: 'gli', description: 'open LinkedIn' },
 		{ keys: 'gc', description: 'open Capstone' },
 		{ keys: 'gcm', description: 'compose email' },
+		{ keys: 'gqr', description: 'show QR code' },
 		{ keys: 'go', description: 'open Overview' },
 	],
 	capstone: [

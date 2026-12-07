@@ -7,9 +7,11 @@
 		FileText,
 		Mail,
 		Keyboard,
-		Globe
+		Globe,
+		QrCode
 	} from 'lucide-svelte';
 	import { getCurrentShortcutSequence } from './mode.svelte.ts';
+	import { qrStore } from '$lib/stores/qr';
 
 	// Define shortcuts locally for rendering the text easily
 	const shortcuts = {
@@ -18,6 +20,7 @@
 		linkedin: 'gli',
 		capstone: 'gc',
 		email: 'gcm',
+		qr: 'gqr',
 		keybinds: '?'
 	};
 </script>
@@ -157,6 +160,31 @@
 					{/each}
 				</span>
 			</a>
+		</li>
+		<li class="group hover:cursor-pointer">
+			<button
+				id="qr"
+				class="flex group/link flex-row h-full w-full p-2 focus:outline-none focus:bg-[#313346] gap-2 items-center justify-between hover:bg-[#313346]"
+				on:click={() => {
+					qrStore.toggle();
+				}}
+			>
+				<span class="flex flex-row gap-4 items-center">
+					<QrCode class="group-hover:text-ctp-teal group-focus/link:text-ctp-teal" />
+					QR Code
+				</span>
+				<span>
+					{#each shortcuts.qr.split('') as char, i}
+						{@const currentShortcutSequence = getCurrentShortcutSequence()}
+						<span
+							class={i < currentShortcutSequence.length &&
+							char === currentShortcutSequence[i]
+								? 'bg-ctp-subtext0 text-ctp-base'
+								: ''}>{char}</span
+						>
+					{/each}
+				</span>
+			</button>
 		</li>
 		<li class="group cursor-none hover:cursor-pointer">
 			<button

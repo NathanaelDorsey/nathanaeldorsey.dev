@@ -14,9 +14,11 @@
 		removeLastShortcutChar
 	} from './mode.svelte';
 	import { keybindsStore } from '$lib/stores/keybinds';
+	import { qrStore } from '$lib/stores/qr';
 	import StatusLine from './status-line.svelte';
 	import SignColumn from './sign-column.svelte';
 	import KeybindsModal from '$lib/components/ui/KeybindsModal.svelte';
+	import QrModal from '$lib/components/ui/QrModal.svelte';
 	let { children }: { children: Snippet } = $props();
 
 	if (browser) {
@@ -26,8 +28,8 @@
 
 		// Helper function to get menu items
 		function getMenuItems(): HTMLElement[] {
-			// Query all menu item links within the list
-			return Array.from(document.querySelectorAll('#main ul > li > a'));
+			// Query all menu item links and buttons within the list
+			return Array.from(document.querySelectorAll('#main ul > li > a, #main ul > li > button'));
 		}
 
 		window.addEventListener('keydown', (event) => {
@@ -88,6 +90,7 @@
 				gli: 'https://www.linkedin.com/in/nathanael-d-379779212/',
 				gc: 'https://github.com/NathanaelDorsey/NathanaelDorsey/releases/download/capstone-v1.0/capstone.pdf',
 				gcm: 'mailto:nathanaeldorsey@gmail.com',
+				gqr: 'qr',
 				'?': 'keybinds' // Special handler
 			};
 			const shortcutKeys = Object.keys(shortcuts);
@@ -203,6 +206,8 @@
 						if (fullMatchUrl === 'keybinds') {
 							// Special handler for keybinds
 						keybindsStore.toggle();
+						} else if (fullMatchUrl === 'qr') {
+							qrStore.toggle();
 						} else if (fullMatchUrl.startsWith('/')) {
 							window.location.href = fullMatchUrl;
 						} else {
@@ -229,6 +234,8 @@
 					if (fullMatchUrl) {
 						if (fullMatchUrl === 'keybinds') {
 						keybindsStore.toggle();
+						} else if (fullMatchUrl === 'qr') {
+							qrStore.toggle();
 						} else if (fullMatchUrl.startsWith('/')) {
 							window.location.href = fullMatchUrl;
 						} else {
@@ -271,4 +278,5 @@
 	</div>
 	<StatusLine />
 	<KeybindsModal />
+	<QrModal />
 </div>
