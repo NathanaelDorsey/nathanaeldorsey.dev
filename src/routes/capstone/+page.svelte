@@ -111,7 +111,6 @@
 			{#each capstone.links as link}
 				<a
 					href={link.url}
-					target="_blank"
 					rel="noopener noreferrer"
 					class="text-spider-blue hover:text-mode-color hover:underline flex items-center gap-1"
 				>
