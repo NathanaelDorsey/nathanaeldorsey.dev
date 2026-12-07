@@ -1,265 +1,316 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onDestroy } from 'svelte';
+	import { createVimSectionNav } from '$lib/vim-nav.svelte';
+	import { goto } from '$app/navigation';
 
-	onMount(() => {
-		function handleKeydown(event: KeyboardEvent) {
-			if (event.metaKey || event.ctrlKey || event.altKey) return;
-
-			if (event.key === 'j' || event.key === 'ArrowDown') {
-				event.preventDefault();
-				window.scrollBy({ top: 200, behavior: 'smooth' });
-			} else if (event.key === 'k' || event.key === 'ArrowUp') {
-				event.preventDefault();
-				window.scrollBy({ top: -200, behavior: 'smooth' });
-			} else if (event.key === 'G') {
-				event.preventDefault();
-				window.scrollTo({
-					top: document.body.scrollHeight,
-					behavior: 'smooth'
-				});
-			} else if (event.key === 'g') {
-				event.preventDefault();
-				const handler = (e: KeyboardEvent) => {
-					if (e.key === 'g') {
-						e.preventDefault();
-						window.scrollTo({ top: 0, behavior: 'smooth' });
-					}
-					window.removeEventListener('keydown', handler);
-				};
-				window.addEventListener('keydown', handler);
-				setTimeout(() => window.removeEventListener('keydown', handler), 500);
-			} else if (event.key === 'Enter' || event.key === 'o') {
-				event.preventDefault();
-				const link = document.querySelector(
-					'a[href*="Resume"]:hover, a[href*="resume"]:hover'
-				);
-				if (link) {
-					(link as HTMLAnchorElement).click();
-				}
-			}
+	const nav = createVimSectionNav({
+		getCount: () => 5,
+		scrollIntoView: true,
+		onOpen: () => {
+			// 'b' goes back to the main menu
+			goto('/');
 		}
+	});
 
-		window.addEventListener('keydown', handleKeydown);
-		return () => window.removeEventListener('keydown', handleKeydown);
+	onDestroy(() => {
+		nav.destroy();
 	});
 </script>
 
+<svelte:window onkeydown={nav.handleKeydown} />
+
 <main class="overview-container">
-	<section aria-labelledby="about-heading">
-		<h2 id="about-heading" style="text-align: center;">About</h2>
-		<p
-			style="max-width: 65ch; margin: 0 auto; line-height: 1.7; text-align: center;"
+	<div class="flex flex-col gap-6">
+		<button
+			type="button"
+			data-vim-section={0}
+			tabindex={nav.selectedIndex === 0 ? 0 : -1}
+			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
+			0
+				? 'bg-spider-gray-dk border-mode-color'
+				: ''}"
+			onclick={() => nav.select(0)}
 		>
-			Master of Science in Cyber & Information Security & Bachelor of Science in
-			Computer Science, graduate of St. John's University (ABET/NSA accredited).
-			Focused on the intersection of software engineering and security —
-			building production-grade systems in Java/Spring Boot while specializing
-			in AI security, web application security, and cloud security.
-		</p>
-	</section>
+			<div class="flex flex-row items-baseline gap-2 flex-wrap mb-2">
+				<span class="text-spider-gray shrink-0 select-none">1.</span>
+				<h2 id="about-heading" class="section-heading">About</h2>
+			</div>
+			<p
+				style="max-width: 65ch; margin: 0 auto; line-height: 1.7; text-align: center;"
+			>
+				Master of Science in Cyber & Information Security & Bachelor of Science
+				in Computer Science, graduate of St. John's University (ABET/NSA
+				accredited). Focused on the intersection of software engineering and
+				security — building production-grade systems in Java/Spring Boot while
+				specializing in AI security, web application security, and cloud
+				security.
+			</p>
+		</button>
 
-	<section aria-labelledby="projects-heading">
-		<h2 id="projects-heading">Projects</h2>
-		<div class="card-grid">
-			<article class="card">
-				<h3>
-					<a
-						href="https://github.com/NathanaelDorsey/stormmarket"
-						target="_blank"
-						rel="noopener">StormMarket</a
-					>
-				</h3>
-				<p>
-					Production-grade Spring Boot 4.1 e-commerce platform with React 18 +
-					TypeScript frontend. JWT access + httpOnly refresh tokens, environment
-					profiles (local/demo/prod), 188 tests (Testcontainers, jqwik), JaCoCo
-					56%/40%/58%, SpotBugs/FindSecBugs clean, CI/CD with GitHub Actions.
-				</p>
-				<div class="tags">
-					<span class="tag">Java 25</span>
-					<span class="tag">Spring Boot 4.1</span>
-					<span class="tag">React 18</span>
-					<span class="tag">TypeScript</span>
-					<span class="tag">Testcontainers</span>
-					<span class="tag">jqwik</span>
-				</div>
-			</article>
+		<button
+			type="button"
+			data-vim-section={1}
+			tabindex={nav.selectedIndex === 1 ? 0 : -1}
+			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
+			1
+				? 'bg-spider-gray-dk border-mode-color'
+				: ''}"
+			onclick={() => nav.select(1)}
+		>
+			<div class="flex flex-row items-baseline gap-2 flex-wrap mb-2">
+				<span class="text-spider-gray shrink-0 select-none">2.</span>
+				<h2 id="projects-heading" class="section-heading">Projects</h2>
+			</div>
+			<div class="card-grid">
+				<article class="card">
+					<h3>
+						<a
+							href="https://github.com/NathanaelDorsey/stormmarket"
+							target="_blank"
+							rel="noopener">StormMarket</a
+						>
+					</h3>
+					<p>
+						Production-grade Spring Boot 4.1 e-commerce platform with React 18 +
+						TypeScript frontend. JWT access + httpOnly refresh tokens,
+						environment profiles (local/demo/prod), 188 tests (Testcontainers,
+						jqwik), JaCoCo 56%/40%/58%, SpotBugs/FindSecBugs clean, CI/CD with
+						GitHub Actions.
+					</p>
+					<div class="tags">
+						<span class="tag">Java 25</span>
+						<span class="tag">Spring Boot 4.1</span>
+						<span class="tag">React 18</span>
+						<span class="tag">TypeScript</span>
+						<span class="tag">Testcontainers</span>
+						<span class="tag">jqwik</span>
+					</div>
+				</article>
 
-			<article class="card">
-				<h3>Mobile Browser Security Capstone</h3>
-				<p>
-					PRISMA systematic review of 20 Android browsers via
-					MobSF/JADX-GUI/Burp Suite. Team Captain (Methodology ×4 weeks) + M8
-					Security Misconfigurations lead. 95% browsers affected; Janus vuln
-					(35%), 126 M9 storage issues. 34-page IEEE paper, 40 refs. OWASP MASVS
-					M4/M5/M6/M8/M9/M10.
-				</p>
-				<div class="tags">
-					<span class="tag">MobSF</span>
-					<span class="tag">JADX-GUI</span>
-					<span class="tag">Burp Suite</span>
-					<span class="tag">PRISMA</span>
-					<span class="tag">OWASP MASVS</span>
-				</div>
-			</article>
+				<article class="card">
+					<h3>Mobile Browser Security Capstone</h3>
+					<p>
+						PRISMA systematic review of 20 Android browsers via
+						MobSF/JADX-GUI/Burp Suite. Team Captain (Methodology ×4 weeks) + M8
+						Security Misconfigurations lead. 95% browsers affected; Janus vuln
+						(35%), 126 M9 storage issues. 34-page IEEE paper, 40 refs. OWASP
+						MASVS M4/M5/M6/M8/M9/M10.
+					</p>
+					<div class="tags">
+						<span class="tag">MobSF</span>
+						<span class="tag">JADX-GUI</span>
+						<span class="tag">Burp Suite</span>
+						<span class="tag">PRISMA</span>
+						<span class="tag">OWASP MASVS</span>
+					</div>
+				</article>
 
-			<article class="card">
-				<h3>
-					<a
-						href="https://github.com/NathanaelDorsey/custom_ai.nvim"
-						target="_blank"
-						rel="noopener">custom_ai.nvim</a
-					>
-				</h3>
-				<p>
-					Local LLM integration for Neovim via llama.cpp. Auto-detects running
-					model, model switching, vision support (LLaVA), message queue,
-					file-aware chat, inline AI completion via blink.cmp with
-					LSP+Treesitter context. Container-aware (podman/docker).
-				</p>
-				<div class="tags">
-					<span class="tag">Lua</span>
-					<span class="tag">llama.cpp</span>
-					<span class="tag">Neovim</span>
-					<span class="tag">blink.cmp</span>
-					<span class="tag">Local AI</span>
-				</div>
-			</article>
+				<article class="card">
+					<h3>
+						<a
+							href="https://github.com/NathanaelDorsey/custom_ai.nvim"
+							target="_blank"
+							rel="noopener">custom_ai.nvim</a
+						>
+					</h3>
+					<p>
+						Local LLM integration for Neovim via llama.cpp. Auto-detects running
+						model, model switching, vision support (LLaVA), message queue,
+						file-aware chat, inline AI completion via blink.cmp with
+						LSP+Treesitter context. Container-aware (podman/docker).
+					</p>
+					<div class="tags">
+						<span class="tag">Lua</span>
+						<span class="tag">llama.cpp</span>
+						<span class="tag">Neovim</span>
+						<span class="tag">blink.cmp</span>
+						<span class="tag">Local AI</span>
+					</div>
+				</article>
 
-			<article class="card">
-				<h3>
-					<a
-						href="https://github.com/NathanaelDorsey/St.-Johns-E-Commerce-App"
-						target="_blank"
-						rel="noopener">St. John's E-Commerce App</a
-					>
-				</h3>
-				<p>
-					Full-stack JavaFX/Java/MySQL e-commerce platform. Product listings,
-					cart, transactions. 3-person team (front-end lead).
-				</p>
-				<div class="tags">
-					<span class="tag">JavaFX</span>
-					<span class="tag">Java</span>
-					<span class="tag">MySQL</span>
-				</div>
-			</article>
+				<article class="card">
+					<h3>
+						<a
+							href="https://github.com/NathanaelDorsey/St.-Johns-E-Commerce-App"
+							target="_blank"
+							rel="noopener">St. John's E-Commerce App</a
+						>
+					</h3>
+					<p>
+						Full-stack JavaFX/Java/MySQL e-commerce platform. Product listings,
+						cart, transactions. 3-person team (front-end lead).
+					</p>
+					<div class="tags">
+						<span class="tag">JavaFX</span>
+						<span class="tag">Java</span>
+						<span class="tag">MySQL</span>
+					</div>
+				</article>
 
-			<article class="card">
-				<h3>
-					<a
-						href="https://github.com/NathanaelDorsey/BankingApplication"
-						target="_blank"
-						rel="noopener">BankingApplication</a
-					>
-				</h3>
-				<p>
-					Java banking system with checking/savings accounts, custom exception
-					handling, SecureAccountManager for sensitive data.
-				</p>
-				<div class="tags">
-					<span class="tag">Java</span>
-					<span class="tag">Secure Coding</span>
-				</div>
-			</article>
+				<article class="card">
+					<h3>
+						<a
+							href="https://github.com/NathanaelDorsey/BankingApplication"
+							target="_blank"
+							rel="noopener">BankingApplication</a
+						>
+					</h3>
+					<p>
+						Java banking system with checking/savings accounts, custom exception
+						handling, SecureAccountManager for sensitive data.
+					</p>
+					<div class="tags">
+						<span class="tag">Java</span>
+						<span class="tag">Secure Coding</span>
+					</div>
+				</article>
 
-			<article class="card">
-				<h3>DSA Bootcamp Java</h3>
-				<p>
-					Active progress through 200+ LeetCode problems
-					(kunal-kushwaha/DSA-Bootcamp-Java). Arrays, Strings, Two Pointers,
-					Sliding Window, Recursion, Trees, Graphs, DP.
-				</p>
-				<div class="tags">
-					<span class="tag">Java</span>
-					<span class="tag">LeetCode</span>
-					<span class="tag">DSA</span>
-				</div>
-			</article>
-		</div>
-	</section>
+				<article class="card">
+					<h3>DSA Bootcamp Java</h3>
+					<p>
+						Active progress through 200+ LeetCode problems
+						(kunal-kushwaha/DSA-Bootcamp-Java). Arrays, Strings, Two Pointers,
+						Sliding Window, Recursion, Trees, Graphs, DP.
+					</p>
+					<div class="tags">
+						<span class="tag">Java</span>
+						<span class="tag">LeetCode</span>
+						<span class="tag">DSA</span>
+					</div>
+				</article>
+			</div>
+		</button>
 
-	<section aria-labelledby="skills-heading">
-		<h2 id="skills-heading">Skills</h2>
-		<div class="skills-grid">
-			<span class="skill">Java 25/21</span>
-			<span class="skill">Spring Boot 4/3</span>
-			<span class="skill">Spring Security</span>
-			<span class="skill">Spring Data JPA</span>
-			<span class="skill">Flyway</span>
-			<span class="skill">Testcontainers</span>
-			<span class="skill">JUnit 5</span>
-			<span class="skill">jqwik</span>
-			<span class="skill">TypeScript</span>
-			<span class="skill">React 18</span>
-			<span class="skill">Vite</span>
-			<span class="skill">Python</span>
-			<span class="skill">Lua</span>
-			<span class="skill">SQL</span>
-			<span class="skill">Docker</span>
-			<span class="skill">Podman</span>
-			<span class="skill">GitHub Actions</span>
-			<span class="skill">Nginx</span>
-			<span class="skill">MySQL</span>
-			<span class="skill">H2</span>
-			<span class="skill">llama.cpp</span>
-			<span class="skill">MobSF</span>
-			<span class="skill">JADX-GUI</span>
-			<span class="skill">Burp Suite</span>
-			<span class="skill">OWASP MASVS</span>
-			<span class="skill">PRISMA</span>
-			<span class="skill">Neovim</span>
-		</div>
-	</section>
+		<button
+			type="button"
+			data-vim-section={2}
+			tabindex={nav.selectedIndex === 2 ? 0 : -1}
+			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
+			2
+				? 'bg-spider-gray-dk border-mode-color'
+				: ''}"
+			onclick={() => nav.select(2)}
+		>
+			<div class="flex flex-row items-baseline gap-2 flex-wrap mb-2">
+				<span class="text-spider-gray shrink-0 select-none">3.</span>
+				<h2 id="skills-heading" class="section-heading">Skills</h2>
+			</div>
+			<div class="skills-grid">
+				<span class="skill">Java 25/21</span>
+				<span class="skill">Spring Boot 4/3</span>
+				<span class="skill">Spring Security</span>
+				<span class="skill">Spring Data JPA</span>
+				<span class="skill">Flyway</span>
+				<span class="skill">Testcontainers</span>
+				<span class="skill">JUnit 5</span>
+				<span class="skill">jqwik</span>
+				<span class="skill">TypeScript</span>
+				<span class="skill">React 18</span>
+				<span class="skill">Vite</span>
+				<span class="skill">Python</span>
+				<span class="skill">Lua</span>
+				<span class="skill">SQL</span>
+				<span class="skill">Docker</span>
+				<span class="skill">Podman</span>
+				<span class="skill">GitHub Actions</span>
+				<span class="skill">Nginx</span>
+				<span class="skill">MySQL</span>
+				<span class="skill">H2</span>
+				<span class="skill">llama.cpp</span>
+				<span class="skill">MobSF</span>
+				<span class="skill">JADX-GUI</span>
+				<span class="skill">Burp Suite</span>
+				<span class="skill">OWASP MASVS</span>
+				<span class="skill">PRISMA</span>
+				<span class="skill">Neovim</span>
+			</div>
+		</button>
 
-	<section aria-labelledby="education-heading">
-		<h2 id="education-heading">Education</h2>
-		<div class="card-grid">
-			<article class="card">
-				<h3>St. John's University</h3>
-				<p><strong>MS Cyber & Information Security</strong> — May 2026</p>
-				<p>ABET/NSA Accredited</p>
-			</article>
-			<article class="card">
-				<h3>St. John's University</h3>
-				<p>
-					<strong>BS Computer Science, Cyber Security Systems</strong> — May 2024
-				</p>
-				<p>ABET/NSA Accredited</p>
-			</article>
-		</div>
-	</section>
+		<button
+			type="button"
+			data-vim-section={3}
+			tabindex={nav.selectedIndex === 3 ? 0 : -1}
+			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
+			3
+				? 'bg-spider-gray-dk border-mode-color'
+				: ''}"
+			onclick={() => nav.select(3)}
+		>
+			<div class="flex flex-row items-baseline gap-2 flex-wrap mb-2">
+				<span class="text-spider-gray shrink-0 select-none">4.</span>
+				<h2 id="education-heading" class="section-heading">Education</h2>
+			</div>
+			<div class="card-grid">
+				<article class="card">
+					<h3>St. John's University</h3>
+					<p><strong>MS Cyber & Information Security</strong> — May 2026</p>
+					<p>ABET/NSA Accredited</p>
+				</article>
+				<article class="card">
+					<h3>St. John's University</h3>
+					<p>
+						<strong>BS Computer Science, Cyber Security Systems</strong> — May 2024
+					</p>
+					<p>ABET/NSA Accredited</p>
+				</article>
+			</div>
+		</button>
 
-	<section aria-labelledby="focus-heading">
-		<h2 id="focus-heading">Focus Areas</h2>
-		<div class="card-grid">
-			<article class="card">
-				<h3>AI Security</h3>
-				<p>
-					LLM threat modeling (prompt injection, data poisoning, agent
-					sandboxing), RAG security, guardrails (NeMo, LLM Guard), red teaming
-					(Garak, PromptFoo), AI supply chain (pickle, HF Hub), building LLM/RAG
-					from scratch.
-				</p>
-			</article>
-			<article class="card">
-				<h3>Web Application Security</h3>
-				<p>
-					OWASP Top 10 / MASVS, secure coding (Spring Security, JWT, input
-					validation), Burp Suite/PortSwigger, SQLi/XSS/CSRF/SSRF, secure SDLC,
-					CI/CD security gates (SAST/DAST/SCA).
-				</p>
-			</article>
-			<article class="card">
-				<h3>Cloud Security</h3>
-				<p>
-					AWS Security Specialty track, CKS, IaC security (Terraform, Checkov,
-					tfsec, OPA), container/K8s security (Falco, Kyverno, Trivy), CSPM
-					(Prowler, ScoutSuite), AWSGoat/cloudgoat labs.
-				</p>
-			</article>
-		</div>
-	</section>
+		<button
+			type="button"
+			data-vim-section={4}
+			tabindex={nav.selectedIndex === 4 ? 0 : -1}
+			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
+			4
+				? 'bg-spider-gray-dk border-mode-color'
+				: ''}"
+			onclick={() => nav.select(4)}
+		>
+			<div class="flex flex-row items-baseline gap-2 flex-wrap mb-2">
+				<span class="text-spider-gray shrink-0 select-none">5.</span>
+				<h2 id="focus-heading" class="section-heading">Focus Areas</h2>
+			</div>
+			<div class="card-grid">
+				<article class="card">
+					<h3>AI Security</h3>
+					<p>
+						LLM threat modeling (prompt injection, data poisoning, agent
+						sandboxing), RAG security, guardrails (NeMo, LLM Guard), red teaming
+						(Garak, PromptFoo), AI supply chain (pickle, HF Hub), building
+						LLM/RAG from scratch.
+					</p>
+				</article>
+				<article class="card">
+					<h3>Web Application Security</h3>
+					<p>
+						OWASP Top 10 / MASVS, secure coding (Spring Security, JWT, input
+						validation), Burp Suite/PortSwigger, SQLi/XSS/CSRF/SSRF, secure
+						SDLC, CI/CD security gates (SAST/DAST/SCA).
+					</p>
+				</article>
+				<article class="card">
+					<h3>Cloud Security</h3>
+					<p>
+						AWS Security Specialty track, CKS, IaC security (Terraform, Checkov,
+						tfsec, OPA), container/K8s security (Falco, Kyverno, Trivy), CSPM
+						(Prowler, ScoutSuite), AWSGoat/cloudgoat labs.
+					</p>
+				</article>
+			</div>
+		</button>
+	</div>
+
+	<a
+		href="/"
+		data-sveltekit-reload
+		class="text-spider-blue hover:text-mode-color hover:bg-spider-gray-dk px-2 py-0.5 transition-colors"
+	>
+		← :bprev
+	</a>
+
+	<div class="text-spider-gray text-xs mt-12 mb-4">
+		Navigation: j/k (down/up), gg (top), G (bottom), b (go back)
+	</div>
 </main>
 
 <style>
@@ -271,11 +322,11 @@
 		color: var(--fg);
 	}
 
-	section {
+	.vim-section {
 		margin-top: 2.5rem;
 	}
 
-	section h2 {
+	.section-heading {
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--muted);

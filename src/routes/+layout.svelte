@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { type Snippet } from 'svelte';
 	import { page } from '$app/state';
-	import { goto } from '$app/navigation';
+	import { goto, afterNavigate } from '$app/navigation';
 	import '../app.css';
 	import { SHORTCUTS, type ShortcutAction } from '$lib/config/profile';
 	import {
@@ -25,6 +25,15 @@
 
 	let { children }: { children: Snippet } = $props();
 	let lastKeyPressTime = 0;
+
+	// Scroll to top on any client-side navigation so users land at the top
+	// of the destination page (e.g. :bprev back to the main menu).
+	afterNavigate(() => {
+		window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+		document
+			.getElementById('buffer-scroll')
+			?.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+	});
 
 	setCloseHandler(() => {
 		const idx = getFocusedIndex();
@@ -224,11 +233,13 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <div
-	class="w-screen h-screen bg-spider-base flex flex-col text-spider-fg justify-between overflow-auto"
+	class="flex flex-col h-screen overflow-hidden bg-spider-base text-spider-fg"
 >
-	<div class="flex flex-row sm:gap-4 grow">
+	<div class="flex flex-row flex-1 sm:gap-4 min-h-0">
 		<SignColumn />
-		{@render children()}
+		<div id="buffer-scroll" class="flex-1 overflow-y-auto">
+			{@render children()}
+		</div>
 	</div>
 	<StatusLine />
 	<KeybindsModal />
