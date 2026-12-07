@@ -21,7 +21,7 @@
 
 <main class="overview-container">
 	<div
-		class="text-center text-white text-sm px-4 py-2 mb-2 bg-spider-blue rounded"
+		class="inline-block mx-auto text-center text-white text-sm px-4 py-2 mb-2 bg-spider-blue rounded"
 	>
 		overview.md
 	</div>
