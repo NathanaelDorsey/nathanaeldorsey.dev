@@ -61,14 +61,14 @@ Static prerendered build (`build/`) via `@sveltejs/adapter-static` deployed to C
 
 ## VCS
 
-Uses **jj (Jujutsu)**, NOT git directly. Git colocated as backend.
+Uses **git** directly.
 
 ```bash
-jj status          # not git status
-jj log             # not git log
-jj new             # create new change
-jj describe        # set commit message
-jj bookmark set    # like git branch
+git status          # check working tree
+git log             # view commit history
+git commit          # stage and commit changes
+git push            # push to remote
+git branch          # list branches
 ```
 
 ## COMMANDS
