@@ -44,7 +44,7 @@
 <main class="overview-container">
 	<section aria-labelledby="about-heading">
 		<h2 id="about-heading">About</h2>
-		<p style="max-width: 65ch; line-height: 1.7;">
+		<p style="max-width: 65ch; line-height: 1.7; text-align: center;">
 			Master of Science in Cyber & Information Security & Bachelor of Science in
 			Computer Science, graduate of St. John's University (ABET/NSA accredited).
 			Focused on the intersection of software engineering and security —
