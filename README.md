@@ -86,7 +86,6 @@ All global UI state lives in `src/routes/mode.svelte.ts` using Svelte 5 runes.
 | `gg` | Jump to top |
 | `G` | Jump to bottom |
 | `gb` | Go back to main menu |
-| `Enter` / `o` | Open first link (capstone page) |
 | `?` | Toggle keybinds modal |
 
 Mode colors:
