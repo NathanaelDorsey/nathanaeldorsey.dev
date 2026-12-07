@@ -39,8 +39,7 @@
 			icon: Globe,
 			hoverClass:
 				'group-hover:text-spider-blue group-focus/link:text-spider-blue',
-			href: '/overview',
-			external: true
+			href: '/overview'
 		},
 		{
 			id: 'github',
