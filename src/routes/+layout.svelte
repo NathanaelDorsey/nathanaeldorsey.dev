@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { type Snippet } from 'svelte';
 	import { page } from '$app/state';
-	import { goto } from '$app/navigation';
+	import { goto, afterNavigate } from '$app/navigation';
 	import '../app.css';
 	import { SHORTCUTS, type ShortcutAction } from '$lib/config/profile';
 	import {
@@ -25,6 +25,12 @@
 
 	let { children }: { children: Snippet } = $props();
 	let lastKeyPressTime = 0;
+
+	// Scroll to top on any client-side navigation so users land at the top
+	// of the destination page (e.g. :bprev back to the main menu).
+	afterNavigate(() => {
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	});
 
 	setCloseHandler(() => {
 		const idx = getFocusedIndex();
