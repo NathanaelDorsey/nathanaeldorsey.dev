@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import type { ComponentType, Snippet } from 'svelte';
 	import Ascii from './ascii.svelte';
 	import {
 		Github,
@@ -10,242 +10,152 @@
 		Globe,
 		QrCode
 	} from 'lucide-svelte';
-	import { getCurrentShortcutSequence } from './mode.svelte.ts';
-	import { qrStore } from '$lib/stores/qr';
+	import { getCurrentShortcutSequence, toggleModal } from './mode.svelte';
 
-	// Define shortcuts locally for rendering the text easily
-	const shortcuts = {
-		overview: 'go',
-		github: 'ggh',
-		linkedin: 'gli',
-		capstone: 'gc',
-		email: 'gcm',
-		qr: 'gqr',
-		keybinds: '?'
-	};
+	type MenuItem =
+		| {
+				id: string;
+				label: string;
+				shortcut: string;
+				icon: ComponentType;
+				hoverClass: string;
+				href: string;
+				external?: boolean;
+		  }
+		| {
+				id: string;
+				label: string;
+				shortcut: string;
+				icon: ComponentType;
+				hoverClass: string;
+				onclick: () => void;
+		  };
+
+	const menuItems: MenuItem[] = [
+		{
+			id: 'overview',
+			label: 'Overview',
+			shortcut: 'go',
+			icon: Globe,
+			hoverClass:
+				'group-hover:text-spider-blue group-focus/link:text-spider-blue',
+			href: '/overview'
+		},
+		{
+			id: 'github',
+			label: 'GitHub',
+			shortcut: 'ggh',
+			icon: Github,
+			hoverClass: 'group-hover:text-[#2dba4e] group-focus/link:text-[#2dba4e]',
+			href: 'https://github.com/NathanaelDorsey',
+			external: true
+		},
+		{
+			id: 'linkedin',
+			label: 'LinkedIn',
+			shortcut: 'gli',
+			icon: Linkedin,
+			hoverClass: 'group-hover:text-[#0a66c2] group-focus/link:text-[#0a66c2]',
+			href: 'https://linkedin.com/in/nathanael-d-379779212/',
+			external: true
+		},
+		{
+			id: 'capstone',
+			label: 'Capstone',
+			shortcut: 'gc',
+			icon: FileText,
+			hoverClass:
+				'group-hover:text-spider-orange group-focus/link:text-spider-orange',
+			href: '/capstone'
+		},
+		{
+			id: 'email',
+			label: 'Contact Me',
+			shortcut: 'gcm',
+			icon: Mail,
+			hoverClass:
+				'group-hover:text-spider-magenta group-focus/link:text-spider-magenta',
+			href: 'mailto:nathanaeldorsey@gmail.com',
+			external: true
+		},
+		{
+			id: 'qr',
+			label: 'QR Code',
+			shortcut: 'gqr',
+			icon: QrCode,
+			hoverClass:
+				'group-hover:text-spider-cyan group-focus/link:text-spider-cyan',
+			onclick: () => toggleModal('qr')
+		},
+		{
+			id: 'keybinds',
+			label: 'Keybinds',
+			shortcut: '?',
+			icon: Keyboard,
+			hoverClass:
+				'group-hover:text-spider-magenta group-focus/link:text-spider-magenta',
+			onclick: () => toggleModal('keybinds')
+		}
+	];
+
+	let sequence = $derived(getCurrentShortcutSequence());
 </script>
+
+{#snippet shortcutBadge(shortcut: string)}
+	<span>
+		{#each shortcut.split('') as char, i}
+			<span
+				class={i < sequence.length && char === sequence[i]
+					? 'bg-spider-fg text-spider-base'
+					: ''}>{char}</span
+			>
+		{/each}
+	</span>
+{/snippet}
 
 <main
 	id="main"
-	class="flex flex-col mx-auto mt-16 gap-5 items-center text-ctp-text"
+	class="flex flex-col mx-auto mt-16 gap-5 items-center text-spider-fg"
 >
 	<Ascii />
-	<p class="text-center lg:text-3xl text-xl text-ctp-crust bg-mode-color p-3">
+	<p class="text-center lg:text-3xl text-xl text-spider-base bg-mode-color p-3">
 		software engineer · ms cyber '26
 	</p>
 	<ul
 		class="flex flex-col lg:w-1/2 w-3/4 gap-2 lg:mt-8 mt-2 mb-8 lg:text-[22px] text-base"
 	>
-		<li class="group cursor-none hover:cursor-pointer">
-			<a
-				id="overview"
-				class="flex group/link flex-row h-full w-full p-2 focus:outline-none focus:bg-[#313346] gap-2 items-center justify-between hover:bg-[#313346]"
-				href="https://overview.nathanaeldorsey.pages.dev/"
-				target="_blank"
-			>
-				<span class="flex flex-row gap-4 items-center"
-					><Globe
-						class="group-hover:text-ctp-blue group-focus/link:text-ctp-blue"
-					/>Overview</span
-				>
-				<span>
-					{#each shortcuts.overview.split('') as char, i}
-						{@const currentShortcutSequence = getCurrentShortcutSequence()}
-						<span
-							class={i < currentShortcutSequence.length &&
-							char === currentShortcutSequence[i]
-								? 'bg-ctp-subtext0 text-ctp-base'
-								: ''}>{char}</span
-						>
-					{/each}
-				</span>
-			</a>
-		</li>
-		<li class="group cursor-none hover:cursor-pointer">
-			<a
-				id="github"
-				class="flex group/link flex-row h-full w-full p-2 focus:outline-none focus:bg-[#313346] gap-2 items-center justify-between hover:bg-[#313346]"
-				href="https://github.com/NathanaelDorsey"
-				target="_blank"
-			>
-				<span class="flex flex-row gap-4 items-center"
-					><Github
-						class="group-hover:text-[#2dba4e] group-focus/link:text-[#2dba4e]"
-					/>GitHub</span
-				>
-				<span>
-					{#each shortcuts.github.split('') as char, i}
-						{@const currentShortcutSequence = getCurrentShortcutSequence()}
-						<span
-							class={i < currentShortcutSequence.length &&
-							char === currentShortcutSequence[i]
-								? 'bg-ctp-subtext0 text-ctp-base'
-								: ''}>{char}</span
-						>
-					{/each}
-				</span>
-			</a>
-		</li>
-		<li class="group cursor-none hover:cursor-pointer">
-			<a
-				id="linkedin"
-				class="flex group/link flex-row h-full w-full p-2 focus:outline-none focus:bg-[#313346] gap-2 items-center justify-between hover:bg-[#313346]"
-				href="https://linkedin.com/in/nathanael-d-379779212/"
-				target="_blank"
-			>
-				<span class="flex flex-row gap-4 items-center"
-					><Linkedin
-						class="group-hover:text-[#0a66c2] group-focus/link:text-[#0a66c2]"
-					/>LinkedIn</span
-				>
-				<span>
-					{#each shortcuts.linkedin.split('') as char, i}
-						{@const currentShortcutSequence = getCurrentShortcutSequence()}
-						<span
-							class={i < currentShortcutSequence.length &&
-							char === currentShortcutSequence[i]
-								? 'bg-ctp-subtext0 text-ctp-base'
-								: ''}>{char}</span
-						>
-					{/each}
-				</span>
-			</a>
-		</li>
-		<li class="group cursor-none hover:cursor-pointer">
-			<a
-				id="capstone"
-				class="flex group/link flex-row h-full w-full p-2 focus:outline-none focus:bg-[#313346] gap-2 items-center justify-between hover:bg-[#313346]"
-				href="https://github.com/NathanaelDorsey/NathanaelDorsey/releases/download/capstone-v1.0/capstone.pdf"
-				target="_blank"
-			>
-				<span class="flex flex-row gap-4 items-center"
-					><FileText
-						class="group-hover:text-ctp-peach group-focus/link:text-ctp-peach"
-					/>Capstone</span
-				>
-				<span>
-					{#each shortcuts.capstone.split('') as char, i}
-						{@const currentShortcutSequence = getCurrentShortcutSequence()}
-						<span
-							class={i < currentShortcutSequence.length &&
-							char === currentShortcutSequence[i]
-								? 'bg-ctp-subtext0 text-ctp-base'
-								: ''}>{char}</span
-						>
-					{/each}
-				</span>
-			</a>
-		</li>
-		<li class="group cursor-none hover:cursor-pointer">
-			<a
-				id="email"
-				class="flex group/link flex-row h-full w-full p-2 focus:outline-none focus:bg-[#313346] gap-2 items-center justify-between hover:bg-[#313346]"
-				href="mailto:nathanaeldorsey@gmail.com"
-				target="_blank"
-			>
-				<span class="flex flex-row gap-4 items-center"
-					><Mail
-						class="group-hover:text-ctp-mauve group-focus/link:text-ctp-mauve"
-					/>Contact Me</span
-				>
-				<span>
-					{#each shortcuts.email.split('') as char, i}
-						{@const currentShortcutSequence = getCurrentShortcutSequence()}
-						<span
-							class={i < currentShortcutSequence.length &&
-							char === currentShortcutSequence[i]
-								? 'bg-ctp-subtext0 text-ctp-base'
-								: ''}>{char}</span
-						>
-					{/each}
-				</span>
-			</a>
-		</li>
-		<li class="group hover:cursor-pointer">
-			<button
-				id="qr"
-				class="flex group/link flex-row h-full w-full p-2 focus:outline-none focus:bg-[#313346] gap-2 items-center justify-between hover:bg-[#313346]"
-				onclick={() => qrStore.toggle()}
-			>
-				<span class="flex flex-row gap-4 items-center">
-					<QrCode class="group-hover:text-ctp-teal group-focus/link:text-ctp-teal" />
-					QR Code
-				</span>
-				<span>
-					{#each shortcuts.qr.split('') as char, i}
-						{@const currentShortcutSequence = getCurrentShortcutSequence()}
-						<span
-							class={i < currentShortcutSequence.length &&
-							char === currentShortcutSequence[i]
-								? 'bg-ctp-subtext0 text-ctp-base'
-								: ''}>{char}</span
-						>
-					{/each}
-				</span>
-			</button>
-		</li>
-		<li class="group cursor-none hover:cursor-pointer">
-			<button
-				id="keybinds"
-				class="flex group/link flex-row h-full w-full p-2 focus:outline-none focus:bg-[#313346] gap-2 items-center justify-between hover:bg-[#313346]"
-				onclick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: '?' }))}
-			>
-				<span class="flex flex-row gap-4 items-center"
-					><Keyboard
-						class="group-hover:text-ctp-mauve group-focus/link:text-ctp-mauve"
-					/>Keybinds</span
-				>
-				<span>
-					{#each shortcuts.keybinds.split('') as char, i}
-						{@const currentShortcutSequence = getCurrentShortcutSequence()}
-						<span
-							class={i < currentShortcutSequence.length &&
-							char === currentShortcutSequence[i]
-								? 'bg-ctp-subtext0 text-ctp-base'
-								: ''}>{char}</span
-						>
-					{/each}
-				</span>
-			</button>
-		</li>
+		{#each menuItems as item}
+			{@const Icon = item.icon}
+			<li class="group hover:cursor-pointer">
+				{#if 'href' in item}
+					<a
+						id={item.id}
+						class="flex group/link flex-row h-full w-full p-2 focus:outline-none focus:bg-spider-gray-dk gap-2 items-center justify-between hover:bg-spider-gray-dk"
+						href={item.href}
+						target={item.external ? '_blank' : undefined}
+						rel={item.external ? 'noopener noreferrer' : undefined}
+					>
+						<span class="flex flex-row gap-4 items-center">
+							<Icon class={item.hoverClass} />
+							{item.label}
+						</span>
+						{@render shortcutBadge(item.shortcut)}
+					</a>
+				{:else}
+					<button
+						id={item.id}
+						type="button"
+						class="flex group/link flex-row h-full w-full p-2 focus:outline-none focus:bg-spider-gray-dk gap-2 items-center justify-between hover:bg-spider-gray-dk"
+						onclick={item.onclick}
+					>
+						<span class="flex flex-row gap-4 items-center">
+							<Icon class={item.hoverClass} />
+							{item.label}
+						</span>
+						{@render shortcutBadge(item.shortcut)}
+					</button>
+				{/if}
+			</li>
+		{/each}
 	</ul>
 </main>
-
-<style>
-	@media (min-width: 1024px) {
-		.link-list {
-			font-size: 0.875rem;
-		}
-		.link {
-			padding: 0.5rem 1rem;
-		}
-		.link-sequence {
-			font-size: 0.875rem;
-		}
-	}
-
-	a:focus, button:focus {
-		outline: none;
-	}
-
-	.group-link {
-		display: flex;
-		align_items: center;
-		justify-content: space-between;
-	}
-
-	.group:hover .group-link,
-	.group:hover button {
-		background-color: #313346;
-	}
-
-	.group-link:focus,
-	button:focus {
-		background-color: #313346;
-	}
-
-	.group-link:hover,
-	button:hover {
-		background_color: #313346;
-	}
-</style>

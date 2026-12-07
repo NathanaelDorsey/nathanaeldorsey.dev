@@ -1,25 +1,29 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	let signColumn = $state<HTMLDivElement>();
+	let tildes = $state('');
 
-	let signColumn: HTMLDivElement;
-	let tildes = $state<string>();
+	$effect(() => {
+		if (!signColumn) return;
 
-	function generateTildes() {
-		const { height } = signColumn.getBoundingClientRect();
+		const updateTildes = () => {
+			if (!signColumn) return;
+			const height = signColumn.clientHeight;
+			const count = Math.max(1, Math.floor(height / 22));
+			tildes = '~\n'.repeat(count);
+		};
 
-		tildes = '~\n'.repeat(Math.round(height / 22));
-	}
+		updateTildes();
+		const observer = new ResizeObserver(updateTildes);
+		observer.observe(signColumn);
 
-	onMount(() => {
-		generateTildes();
+		return () => observer.disconnect();
 	});
 </script>
 
 <div
 	bind:this={signColumn}
-	onresize={generateTildes}
-	class="max-w-[44px] h-full w-[22px] pl-1 text-right
-  leading-[22px] text-wrap"
+	aria-hidden="true"
+	class="max-w-[44px] h-full w-[22px] pl-1 text-right leading-[22px] text-spider-gray select-none whitespace-pre"
 >
 	{tildes}
 </div>

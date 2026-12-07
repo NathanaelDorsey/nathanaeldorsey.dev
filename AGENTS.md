@@ -1,36 +1,36 @@
 # PROJECT KNOWLEDGE BASE
 
-**Generated:** 2026-01-18
-**Commit:** d9959c3
 **VCS:** jj (Jujutsu) with git colocated
 
 ## OVERVIEW
 
-Personal website with vim-inspired UI. SvelteKit 2 + Svelte 5 + TypeScript + TailwindCSS.
+Personal website with Neovim-inspired modal UI. SvelteKit 2 + Svelte 5 (runes) + TypeScript + TailwindCSS, prerendered via `@sveltejs/adapter-static` for Cloudflare Pages.
 
 ## STRUCTURE
 
 ```
 src/
-├── routes/
-│   ├── +page.svelte         # Home (renders MainMenu)
-│   ├── +layout.svelte       # Root layout
-│   ├── talks/+page.svelte   # Talks page
-│   ├── mode.svelte.ts       # Vim mode state (NORMAL/INSERT/VISUAL)
-│   └── *.svelte             # UI components (non-standard location)
-└── lib/
-    └── index.ts             # Empty barrel
+├── app.css                        # Spider-Man theme CSS custom properties (--bg, --fg, --mode-color, etc.)
+├── lib/
+│   ├── components/ui/
+│   │   ├── KeybindsModal.svelte   # Native <dialog> modal reading $lib/config/profile.ts
+│   │   └── QrModal.svelte         # Native <dialog> modal generating QR SVG via qrcode
+│   ├── config/
+│   │   └── profile.ts             # Single source of truth: SHORTCUTS + PAGE_KEYBINDS
+│   └── vim-nav.svelte.ts          # Reusable Vim section navigation (j/k/gg/G/Enter)
+└── routes/
+    ├── +layout.svelte             # Root layout: global keydown handler, SignColumn, StatusLine, modals
+    ├── +layout.ts                 # export const prerender = true
+    ├── +page.svelte               # Home route (renders MainMenu)
+    ├── mode.svelte.ts             # Svelte 5 rune state: mode, currentSequence, focusedIndex, activeModal
+    ├── main-menu.svelte           # Home menu list + shortcut sequence highlighting
+    ├── sign-column.svelte         # Responsive tilde (~) gutter via ResizeObserver
+    ├── status-line.svelte         # Neovim-style bottom status bar (mode, active buffer, row:col)
+    ├── ascii.svelte               # Figlet banner
+    ├── html5-logo.svelte          # SVG icon
+    ├── capstone/+page.svelte      # Capstone project breakdown (using createVimSectionNav)
+    └── overview/+page.svelte      # Resume & portfolio overview (using createVimSectionNav)
 ```
-
-## WHERE TO LOOK
-
-| Task            | Location                                                         |
-| --------------- | ---------------------------------------------------------------- |
-| Add new page    | `src/routes/{name}/+page.svelte`                                 |
-| Add component   | `src/routes/*.svelte` (current pattern) or `src/lib/` (standard) |
-| Vim mode colors | `src/routes/mode.svelte.ts`                                      |
-| Theme config    | `tailwind.config.js` (Catppuccin)                                |
-| Fonts           | `tailwind.config.js` (JetBrains Mono)                            |
 
 ## CONVENTIONS
 
@@ -41,51 +41,42 @@ src/
 - **No trailing commas**
 - Print width: 100
 
-### Vim Mode System
+### Vim Mode & Modal System
 
-State in `mode.svelte.ts` using Svelte 5 runes (`$state`). Colors via CSS var `--mode-color`:
-
-- NORMAL: `--ctp-blue`
-- INSERT: `--ctp-green`
-- VISUAL: `--ctp-mauve`
+- All global UI state lives in `src/routes/mode.svelte.ts` using Svelte 5 runes (`$state`).
+- `--mode-color` on `:root` updates dynamically on mode transitions:
+  - `NORMAL`: `#5a7df4` (`--mode-normal` / `spider-blue`)
+  - `INSERT`: `#ff4d4d` (`--mode-insert` / `spider-red`)
+  - `VISUAL`: `#9d8cff` (`--mode-visual` / `spider-magenta`)
+- Shortcuts and modal keybind tables are defined once in `src/lib/config/profile.ts`.
+- Both modals (`KeybindsModal`, `QrModal`) use native `<dialog>` elements controlled via `activeModal` state; background navigation is suspended while `getActiveModal() !== null`.
 
 ### Theme
 
-Catppuccin Macchiato. Classes prefixed `ctp-*` (e.g., `text-ctp-blue`).
+Spider-Man dark palette (`spider.*` in `tailwind.config.cjs` and CSS variables in `src/app.css`). Do not introduce `ctp-*` classes.
 
-### Adapter
+### Deployment
 
-Dual adapter: Bun (dev) / Vercel (prod). Switched via `NODE_ENV` in `svelte.config.js`.
-
-## ANTI-PATTERNS (THIS PROJECT)
-
-- **Components in routes/** - Current pattern places components in `src/routes/` instead of `src/lib/`. Follow existing pattern unless refactoring.
-- **@ts-expect-error** - Used in `mode.svelte.ts` for DOM style manipulation. Known tech debt.
+Static prerendered build (`build/`) via `@sveltejs/adapter-static` deployed to Cloudflare Pages (`prerender.entries: ['/', '/capstone', '/overview']` in `svelte.config.js`).
 
 ## VCS
 
-Uses **jj (Jujutsu)**, NOT git directly. Git colocated as backend.
+Uses **git** directly.
 
 ```bash
-jj status          # not git status
-jj log             # not git log
-jj new             # create new change
-jj describe        # set commit message
-jj bookmark set    # like git branch
+git status          # check working tree
+git log             # view commit history
+git commit          # stage and commit changes
+git push            # push to remote
+git branch          # list branches
 ```
 
 ## COMMANDS
 
 ```bash
-bun run dev        # Start dev server (Bun adapter)
-bun run build      # Production build (Vercel adapter)
+bun run dev        # Start dev server
+bun run build      # Build static site to build/
 bun run check      # Type check + svelte-check
 bun run lint       # Prettier check
 bun run format     # Prettier write
 ```
-
-## NOTES
-
-- No tests exist (vitest configured but unused)
-- No CI pipeline - relies on Vercel auto-deploy
-- `src/lib/index.ts` is empty; shared code currently in `src/routes/`

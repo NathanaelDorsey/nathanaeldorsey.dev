@@ -1,10 +1,17 @@
-import { writable } from 'svelte/store';
-
 export type Mode = 'NORMAL' | 'INSERT' | 'VISUAL';
+export type ActiveModal = 'keybinds' | 'qr' | null;
+
+const MODE_COLORS: Record<Mode, string> = {
+	NORMAL: '#5a7df4', // Spider-Man blue
+	INSERT: '#ff4d4d', // Spider-Man red
+	VISUAL: '#9d8cff' // Spider-Man magenta
+};
 
 let mode = $state<Mode>('NORMAL');
 let currentSequence = $state<string>('');
 let focusedIndex = $state<number | undefined>(undefined);
+let activeModal = $state<ActiveModal>(null);
+let onCloseHandler: (() => void) | undefined;
 
 export function getMode(): Mode {
 	return mode;
@@ -12,39 +19,22 @@ export function getMode(): Mode {
 
 export function setMode(newMode: Mode): void {
 	mode = newMode;
-
-	// Reset sequence if not in INSERT mode
 	if (mode !== 'INSERT') {
 		currentSequence = '';
 	}
 
-	const root = document.querySelector(':root');
-
-	if (!root) {
-		return;
-	}
-	switch (newMode) {
-		case 'NORMAL': {
-			root.style.setProperty('--mode-color', '#5a7df4'); // Spider-Man blue
-			break;
-		}
-		case 'INSERT': {
-			root.style.setProperty('--mode-color', '#ff4d4d'); // Spider-Man red
-			break;
-		}
-		case 'VISUAL': {
-			root.style.setProperty('--mode-color', '#9d8cff'); // Spider-Man magenta
-			break;
-		}
+	if (typeof document !== 'undefined') {
+		document.documentElement.style.setProperty(
+			'--mode-color',
+			MODE_COLORS[newMode]
+		);
 	}
 }
 
-// Export a getter function for the sequence state
 export function getCurrentShortcutSequence(): string {
 	return currentSequence;
 }
 
-// Functions to modify the sequence
 export function updateShortcutSequence(key: string): void {
 	currentSequence += key;
 }
@@ -57,12 +47,31 @@ export function removeLastShortcutChar(): void {
 	currentSequence = currentSequence.slice(0, -1);
 }
 
-// Export a getter function for the focused index state
 export function getFocusedIndex(): number | undefined {
 	return focusedIndex;
 }
 
-// Function to modify the focused index
 export function setFocusedIndex(index: number | undefined): void {
 	focusedIndex = index;
+}
+
+export function getActiveModal(): ActiveModal {
+	return activeModal;
+}
+
+export function openModal(modal: Exclude<ActiveModal, null>): void {
+	activeModal = modal;
+}
+
+export function closeModal(): void {
+	onCloseHandler?.();
+	activeModal = null;
+}
+
+export function setCloseHandler(handler: () => void): void {
+	onCloseHandler = handler;
+}
+
+export function toggleModal(modal: Exclude<ActiveModal, null>): void {
+	activeModal = activeModal === modal ? null : modal;
 }

@@ -15,31 +15,10 @@
 #     # #     # ######   #####  #####      #    
 #     # #     # #   #         # #          #    
 #     # #     # #    #  #     # #          #    
-######  ####### #     #  #####  #######    #    
-                                                
-`;
-
-	const mobileAsciiText = `
-     #     #    #    ####### #     #    #    #     #    #    ####### #       
-     ##    #   # #      #    #     #   # #   ##    #   # #   #       #       
-     # #   #  #   #     #    #     #  #   #  # #   #  #   #  #       #       
-     #  #  # #     #    #    ####### #     # #  #  # #     # #####   #       
-     #   # # #######    #    #     # ####### #   # # ####### #       #       
-     #    ## #     #    #    #     # #     # #    ## #     # #       #       
-     #     # #     #    #    #     # #     # #     # #     # ####### ####### 
-                                                                     
-     ######  ####### ######   #####  ####### #     # 
-     #     # #     # #     # #     # #        #   #  
-     #     # #     # #     # #       #         # #   
-     #     # #     # ######   #####  #####      #    
-     #     # #     # #   #         # #          #    
-     #     # #     # #    #  #     # #          #    
-     ######  ####### #     #  #####  #######    #    
-                                                
-`;
+######  ####### #     #  #####  #######    #    `;
 </script>
 
+<h1 class="sr-only">Nathanael Dorsey</h1>
 <pre
-	class="lg:hidden block font-defaultMono leading-[10px] text-[10px]">{mobileAsciiText}</pre>
-<pre
-	class="hidden lg:block font-defaultMono leading-[16px] text-base">{asciiText}</pre>
+	aria-hidden="true"
+	class="select-none overflow-x-auto font-defaultMono text-[7px] leading-[8px] sm:text-[10px] sm:leading-[10px] lg:text-base lg:leading-[16px] text-spider-fg">{asciiText}</pre>
