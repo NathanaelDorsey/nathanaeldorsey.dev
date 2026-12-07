@@ -21,13 +21,13 @@
 
 <main class="overview-container">
 	<div
-		class="inline-block mx-auto text-center text-white text-sm px-4 py-2 mb-2 bg-spider-blue rounded"
+		class="block w-fit mx-auto text-center text-white text-sm px-4 py-2 mb-2 bg-spider-blue rounded"
 	>
 		overview.md
 	</div>
 	<div class="flex flex-col gap-6">
-		<button
-			type="button"
+		<div
+			role="button"
 			data-vim-section={0}
 			tabindex={nav.selectedIndex === 0 ? 0 : -1}
 			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
@@ -35,6 +35,12 @@
 				? 'bg-spider-gray-dk border-mode-color'
 				: ''}"
 			onclick={() => nav.select(0)}
+			onkeydown={(e) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					nav.select(0);
+				}
+			}}
 		>
 			<div class="flex flex-row items-baseline gap-2 flex-wrap mb-2">
 				<span class="text-spider-gray shrink-0 select-none">1.</span>
@@ -50,10 +56,10 @@
 				specializing in AI security, web application security, and cloud
 				security.
 			</p>
-		</button>
+		</div>
 
-		<button
-			type="button"
+		<div
+			role="button"
 			data-vim-section={1}
 			tabindex={nav.selectedIndex === 1 ? 0 : -1}
 			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
@@ -61,6 +67,12 @@
 				? 'bg-spider-gray-dk border-mode-color'
 				: ''}"
 			onclick={() => nav.select(1)}
+			onkeydown={(e) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					nav.select(1);
+				}
+			}}
 		>
 			<div class="flex flex-row items-baseline gap-2 flex-wrap mb-2">
 				<span class="text-spider-gray shrink-0 select-none">2.</span>
@@ -180,10 +192,10 @@
 					</div>
 				</article>
 			</div>
-		</button>
+		</div>
 
-		<button
-			type="button"
+		<div
+			role="button"
 			data-vim-section={2}
 			tabindex={nav.selectedIndex === 2 ? 0 : -1}
 			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
@@ -191,6 +203,12 @@
 				? 'bg-spider-gray-dk border-mode-color'
 				: ''}"
 			onclick={() => nav.select(2)}
+			onkeydown={(e) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					nav.select(2);
+				}
+			}}
 		>
 			<div class="flex flex-row items-baseline gap-2 flex-wrap mb-2">
 				<span class="text-spider-gray shrink-0 select-none">3.</span>
@@ -225,10 +243,10 @@
 				<span class="skill">PRISMA</span>
 				<span class="skill">Neovim</span>
 			</div>
-		</button>
+		</div>
 
-		<button
-			type="button"
+		<div
+			role="button"
 			data-vim-section={3}
 			tabindex={nav.selectedIndex === 3 ? 0 : -1}
 			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
@@ -236,6 +254,12 @@
 				? 'bg-spider-gray-dk border-mode-color'
 				: ''}"
 			onclick={() => nav.select(3)}
+			onkeydown={(e) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					nav.select(3);
+				}
+			}}
 		>
 			<div class="flex flex-row items-baseline gap-2 flex-wrap mb-2">
 				<span class="text-spider-gray shrink-0 select-none">4.</span>
@@ -255,10 +279,10 @@
 					<p>ABET/NSA Accredited</p>
 				</article>
 			</div>
-		</button>
+		</div>
 
-		<button
-			type="button"
+		<div
+			role="button"
 			data-vim-section={4}
 			tabindex={nav.selectedIndex === 4 ? 0 : -1}
 			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
@@ -266,6 +290,12 @@
 				? 'bg-spider-gray-dk border-mode-color'
 				: ''}"
 			onclick={() => nav.select(4)}
+			onkeydown={(e) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					nav.select(4);
+				}
+			}}
 		>
 			<div class="flex flex-row items-baseline gap-2 flex-wrap mb-2">
 				<span class="text-spider-gray shrink-0 select-none">5.</span>
@@ -298,7 +328,7 @@
 					</p>
 				</article>
 			</div>
-		</button>
+		</div>
 	</div>
 
 	<a
