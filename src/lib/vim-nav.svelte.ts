@@ -40,34 +40,37 @@ export function createVimSectionNav(options: VimSectionNavOptions) {
 		if (event.metaKey || event.ctrlKey || event.altKey) return;
 		if (getActiveModal() !== null || getMode() !== 'NORMAL') return;
 
+		// Handle 'g' chord: 'gg' → top, 'gb' → go back
+		if (pendingG) {
+			clearPendingG();
+			if (event.key === 'g') {
+				event.preventDefault();
+				select(0);
+				return;
+			}
+			if (event.key === 'b') {
+				event.preventDefault();
+				if (options.onOpen) {
+					options.onOpen(selectedIndex);
+				}
+				return;
+			}
+			// 'g' followed by another key — fall through to handle that key normally
+		}
+
 		if (event.key === 'j' || event.key === 'ArrowDown') {
 			event.preventDefault();
-			clearPendingG();
 			select(selectedIndex + 1);
 		} else if (event.key === 'k' || event.key === 'ArrowUp') {
 			event.preventDefault();
-			clearPendingG();
 			select(selectedIndex - 1);
 		} else if (event.key === 'G') {
 			event.preventDefault();
-			clearPendingG();
 			select(options.getCount() - 1);
 		} else if (event.key === 'g') {
 			event.preventDefault();
-			if (pendingG) {
-				clearPendingG();
-				select(0);
-			} else {
-				pendingG = true;
-				gTimer = setTimeout(clearPendingG, 500);
-			}
-		} else if (event.key === 'b') {
-			// 'b' goes back to the previous page (e.g. :bprev → main menu)
-			if (options.onOpen) {
-				event.preventDefault();
-				clearPendingG();
-				options.onOpen(selectedIndex);
-			}
+			pendingG = true;
+			gTimer = setTimeout(clearPendingG, 500);
 		} else {
 			clearPendingG();
 		}
