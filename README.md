@@ -100,4 +100,4 @@ Static prerendered build (`build/`) via `@sveltejs/adapter-static`, deployed to 
 
 ## License
 
-MIT
+
