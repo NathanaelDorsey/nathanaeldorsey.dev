@@ -123,7 +123,7 @@
 		software engineer · ms cyber '26
 	</p>
 	<ul
-		class="flex flex-col lg:w-1/2 w-3/4 gap-2 lg:mt-8 mt-2 mb-8 lg:text-[22px] text-base"
+		class="flex flex-col w-11/12 max-w-lg gap-2 lg:mt-6 mt-2 mb-8 lg:text-[22px] text-base"
 	>
 		{#each menuItems as item}
 			{@const Icon = item.icon}
