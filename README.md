@@ -79,16 +79,17 @@ bun run format
 
 All global UI state lives in `src/routes/mode.svelte.ts` using Svelte 5 runes.
 
-| Key | Action (NORMAL mode) |
-|-----|---------------------|
-| `j` / `↓` | Next section |
-| `k` / `↑` | Previous section |
-| `gg` | Jump to top |
-| `G` | Jump to bottom |
-| `gb` | Go back to main menu |
-| `?` | Toggle keybinds modal |
+| Key       | Action (NORMAL mode)  |
+| --------- | --------------------- |
+| `j` / `↓` | Next section          |
+| `k` / `↑` | Previous section      |
+| `gg`      | Jump to top           |
+| `G`       | Jump to bottom        |
+| `gb`      | Go back to main menu  |
+| `?`       | Toggle keybinds modal |
 
 Mode colors:
+
 - **NORMAL:** Spider-Man blue (`#5a7df4`)
 - **INSERT:** Spider-Man red (`#ff4d4d`)
 - **VISUAL:** Spider-Man magenta (`#9d8cff`)
