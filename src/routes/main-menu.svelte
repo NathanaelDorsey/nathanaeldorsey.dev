@@ -165,9 +165,7 @@
 			<button
 				id="qr"
 				class="flex group/link flex-row h-full w-full p-2 focus:outline-none focus:bg-[#313346] gap-2 items-center justify-between hover:bg-[#313346]"
-				on:click={() => {
-					qrStore.toggle();
-				}}
+				onclick={() => qrStore.toggle()}
 			>
 				<span class="flex flex-row gap-4 items-center">
 					<QrCode class="group-hover:text-ctp-teal group-focus/link:text-ctp-teal" />
@@ -190,9 +188,7 @@
 			<button
 				id="keybinds"
 				class="flex group/link flex-row h-full w-full p-2 focus:outline-none focus:bg-[#313346] gap-2 items-center justify-between hover:bg-[#313346]"
-				on:click={() => {
-					window.dispatchEvent(new KeyboardEvent('keydown', { key: '?' }));
-				}}
+				onclick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: '?' }))}
 			>
 				<span class="flex flex-row gap-4 items-center"
 					><Keyboard
