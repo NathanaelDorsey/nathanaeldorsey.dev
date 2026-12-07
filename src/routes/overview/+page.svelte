@@ -1,16 +1,22 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { createVimSectionNav } from '$lib/vim-nav.svelte';
+	import { goto } from '$app/navigation';
 
 	const nav = createVimSectionNav({
 		getCount: () => 5,
-		scrollIntoView: true
+		scrollIntoView: true,
+		onOpen: () => {
+			goto('/');
+		}
 	});
 
 	onDestroy(() => {
 		nav.destroy();
 	});
 </script>
+
+<svelte:window onkeydown={nav.handleKeydown} />
 
 <main class="overview-container">
 	<div class="flex flex-col gap-6">
