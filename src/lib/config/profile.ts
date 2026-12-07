@@ -63,6 +63,7 @@ export const PAGE_KEYBINDS: Record<'general' | PageKey, KeybindDisplay[]> = {
 		{ keys: '<C-o>', description: 'jump back' },
 		{ keys: 'q / <Esc>', description: 'close modal' },
 		{ keys: 'i', description: 'enter insert mode' },
+		{ keys: 'v', description: 'enter visual mode' },
 		{ keys: 'n / <Esc>', description: 'return to normal mode' },
 		{ keys: 'jj', description: 'return to normal mode' }
 	],
