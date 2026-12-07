@@ -61,7 +61,8 @@ export function createVimSectionNav(options: VimSectionNavOptions) {
 				pendingG = true;
 				gTimer = setTimeout(clearPendingG, 500);
 			}
-		} else if (event.key === 'o') {
+		} else if (event.key === 'b') {
+			// 'b' goes back to the previous page (e.g. :bprev → main menu)
 			if (options.onOpen) {
 				event.preventDefault();
 				clearPendingG();

@@ -157,6 +157,6 @@
 
 	<!-- Help text -->
 	<div class="text-spider-gray text-xs mt-12 mb-4">
-		Navigation: j/k (down/up), gg (top), G (bottom), o (go back)
+		Navigation: j/k (down/up), gg (top), G (bottom), b (go back)
 	</div>
 </main>
