@@ -71,6 +71,9 @@ export function createVimSectionNav(options: VimSectionNavOptions) {
 			event.preventDefault();
 			pendingG = true;
 			gTimer = setTimeout(clearPendingG, 500);
+		} else if (event.key === 'Enter') {
+			event.preventDefault();
+			clearPendingG();
 		} else {
 			clearPendingG();
 		}
