@@ -161,6 +161,16 @@
 			// Start multi-key shortcut sequence
 			if (/^[a-z]$/i.test(event.key)) {
 				const char = event.key.toLowerCase();
+
+				// On capstone/overview pages, 'g' is reserved for vim 'gg' chord (jump to top)
+				if (
+					char === 'g' &&
+					(page.url.pathname.startsWith('/capstone') ||
+						page.url.pathname.startsWith('/overview'))
+				) {
+					return;
+				}
+
 				const candidates = SHORTCUTS.filter((s) => s.keys.startsWith(char));
 				if (candidates.length > 0) {
 					event.preventDefault();
