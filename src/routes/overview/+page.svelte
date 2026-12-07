@@ -293,6 +293,13 @@
 		</button>
 	</div>
 
+	<a
+		href="/"
+		class="text-spider-blue hover:text-mode-color hover:bg-spider-gray-dk px-2 py-0.5 transition-colors"
+	>
+		← :bprev
+	</a>
+
 	<div class="text-spider-gray text-xs mt-12 mb-4">
 		Navigation: j/k (down/up), gg (top), G (bottom), Enter/o (open first link)
 	</div>
