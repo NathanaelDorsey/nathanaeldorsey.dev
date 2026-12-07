@@ -7,6 +7,7 @@
 		getCount: () => 5,
 		scrollIntoView: true,
 		onOpen: () => {
+			// 'b' goes back to the main menu
 			goto('/');
 		}
 	});
@@ -308,7 +309,7 @@
 	</a>
 
 	<div class="text-spider-gray text-xs mt-12 mb-4">
-		Navigation: j/k (down/up), gg (top), G (bottom)
+		Navigation: j/k (down/up), gg (top), G (bottom), b (go back)
 	</div>
 </main>
 
