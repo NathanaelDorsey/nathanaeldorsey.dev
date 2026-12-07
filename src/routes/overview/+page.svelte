@@ -20,7 +20,11 @@
 <svelte:window onkeydown={nav.handleKeydown} />
 
 <main class="overview-container">
-	<div class="text-center text-spider-blue text-sm px-4 mb-2">overview.md</div>
+	<div
+		class="text-center text-white text-sm px-4 py-2 mb-2 bg-spider-blue rounded"
+	>
+		overview.md
+	</div>
 	<div class="flex flex-col gap-6">
 		<button
 			type="button"
