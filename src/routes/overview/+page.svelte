@@ -66,7 +66,6 @@
 					<h3>
 						<a
 							href="https://github.com/NathanaelDorsey/stormmarket"
-							target="_blank"
 							rel="noopener">StormMarket</a
 						>
 					</h3>
@@ -109,7 +108,6 @@
 					<h3>
 						<a
 							href="https://github.com/NathanaelDorsey/custom_ai.nvim"
-							target="_blank"
 							rel="noopener">custom_ai.nvim</a
 						>
 					</h3>
@@ -132,7 +130,6 @@
 					<h3>
 						<a
 							href="https://github.com/NathanaelDorsey/St.-Johns-E-Commerce-App"
-							target="_blank"
 							rel="noopener">St. John's E-Commerce App</a
 						>
 					</h3>
@@ -151,7 +148,6 @@
 					<h3>
 						<a
 							href="https://github.com/NathanaelDorsey/BankingApplication"
-							target="_blank"
 							rel="noopener">BankingApplication</a
 						>
 					</h3>
