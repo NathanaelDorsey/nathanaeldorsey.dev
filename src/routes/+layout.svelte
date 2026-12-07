@@ -54,6 +54,13 @@
 				return;
 			}
 
+			// Let open modals handle Escape / q cleanly before menu navigation
+			if ($qrStore && (event.key === 'Escape' || event.key === 'q')) {
+				event.preventDefault();
+				qrStore.close();
+				return;
+			}
+
 			if (event.key === 'j' || event.key === 'k') {
 				if (getMode() === 'NORMAL') {
 					if (focusedItemIdx === undefined) {
