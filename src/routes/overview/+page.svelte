@@ -309,7 +309,7 @@
 	</a>
 
 	<div class="text-spider-gray text-xs mt-12 mb-4">
-		Navigation: j/k (down/up), gg (top), G (bottom), b (go back)
+		Navigation: j/k (down/up), gg (top), G (bottom), gb (go back)
 	</div>
 </main>
 
