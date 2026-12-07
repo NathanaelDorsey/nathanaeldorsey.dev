@@ -156,6 +156,6 @@
 
 	<!-- Help text -->
 	<div class="text-spider-gray text-xs mt-12 mb-4">
-		Navigation: j/k (down/up), Enter/o (open first link)
+		Navigation: j/k (down/up), gg (top), G (bottom), Enter/o (open first link)
 	</div>
 </main>
