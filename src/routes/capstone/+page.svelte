@@ -2,6 +2,7 @@
 	import { ExternalLinkIcon } from 'lucide-svelte';
 	import { onDestroy, onMount } from 'svelte';
 	import { createVimSectionNav } from '$lib/vim-nav.svelte';
+	import { goto } from '$app/navigation';
 	import { setFocusedIndex } from '../mode.svelte';
 
 	const capstone = {
@@ -66,8 +67,7 @@
 	const nav = createVimSectionNav({
 		getCount: () => capstone.sections.length,
 		onOpen: () => {
-			const firstLink = capstone.links[0]?.url;
-			if (firstLink) window.open(firstLink, '_blank', 'noopener,noreferrer');
+			goto('/');
 		}
 	});
 
@@ -104,6 +104,7 @@
 		<div class="text-center text-spider-gray text-sm px-4">{capstone.role}</div>
 		<a
 			href="/"
+			data-sveltekit-reload
 			class="text-spider-blue hover:text-mode-color hover:bg-spider-gray-dk px-2 py-0.5 transition-colors"
 		>
 			← :bprev
@@ -156,6 +157,6 @@
 
 	<!-- Help text -->
 	<div class="text-spider-gray text-xs mt-12 mb-4">
-		Navigation: j/k (down/up), gg (top), G (bottom), Enter/o (open first link)
+		Navigation: j/k (down/up), gg (top), G (bottom), Enter/o (go back)
 	</div>
 </main>
