@@ -13,7 +13,10 @@
 				window.scrollBy({ top: -200, behavior: 'smooth' });
 			} else if (event.key === 'G') {
 				event.preventDefault();
-				window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+				window.scrollTo({
+					top: document.body.scrollHeight,
+					behavior: 'smooth'
+				});
 			} else if (event.key === 'g') {
 				event.preventDefault();
 				const handler = (e: KeyboardEvent) => {
@@ -43,8 +46,10 @@
 
 <main class="overview-container">
 	<section aria-labelledby="about-heading">
-		<h2 id="about-heading">About</h2>
-		<p style="max-width: 65ch; line-height: 1.7; text-align: center;">
+		<h2 id="about-heading" style="text-align: center;">About</h2>
+		<p
+			style="max-width: 65ch; margin: 0 auto; line-height: 1.7; text-align: center;"
+		>
 			Master of Science in Cyber & Information Security & Bachelor of Science in
 			Computer Science, graduate of St. John's University (ABET/NSA accredited).
 			Focused on the intersection of software engineering and security —
@@ -58,7 +63,11 @@
 		<div class="card-grid">
 			<article class="card">
 				<h3>
-					<a href="https://github.com/NathanaelDorsey/stormmarket" target="_blank" rel="noopener">StormMarket</a>
+					<a
+						href="https://github.com/NathanaelDorsey/stormmarket"
+						target="_blank"
+						rel="noopener">StormMarket</a
+					>
 				</h3>
 				<p>
 					Production-grade Spring Boot 4.1 e-commerce platform with React 18 +
@@ -96,7 +105,11 @@
 
 			<article class="card">
 				<h3>
-					<a href="https://github.com/NathanaelDorsey/custom_ai.nvim" target="_blank" rel="noopener">custom_ai.nvim</a>
+					<a
+						href="https://github.com/NathanaelDorsey/custom_ai.nvim"
+						target="_blank"
+						rel="noopener">custom_ai.nvim</a
+					>
 				</h3>
 				<p>
 					Local LLM integration for Neovim via llama.cpp. Auto-detects running
@@ -115,7 +128,11 @@
 
 			<article class="card">
 				<h3>
-					<a href="https://github.com/NathanaelDorsey/St.-Johns-E-Commerce-App" target="_blank" rel="noopener">St. John's E-Commerce App</a>
+					<a
+						href="https://github.com/NathanaelDorsey/St.-Johns-E-Commerce-App"
+						target="_blank"
+						rel="noopener">St. John's E-Commerce App</a
+					>
 				</h3>
 				<p>
 					Full-stack JavaFX/Java/MySQL e-commerce platform. Product listings,
@@ -130,7 +147,11 @@
 
 			<article class="card">
 				<h3>
-					<a href="https://github.com/NathanaelDorsey/BankingApplication" target="_blank" rel="noopener">BankingApplication</a>
+					<a
+						href="https://github.com/NathanaelDorsey/BankingApplication"
+						target="_blank"
+						rel="noopener">BankingApplication</a
+					>
 				</h3>
 				<p>
 					Java banking system with checking/savings accounts, custom exception
@@ -276,7 +297,9 @@
 		border: 1px solid var(--border);
 		padding: 1.5rem;
 		border-radius: 6px;
-		transition: border-color 0.15s, transform 0.15s;
+		transition:
+			border-color 0.15s,
+			transform 0.15s;
 	}
 
 	.card:hover {
