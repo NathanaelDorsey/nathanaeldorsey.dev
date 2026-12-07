@@ -30,7 +30,8 @@
 	--accent-blue: var(--blue);
 	--accent-blue-hover: var(--blue-dk);
 
-	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--font-mono:
+		'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	--max-width: 100%;
 	--spacing: 1rem;
 
@@ -48,27 +49,16 @@
 
 @font-face {
 	font-family: 'JetBrains Mono';
-	src: url('https://fonts.gstatic.com/s/jetbrainsmono/v25/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKk.woff2') format('woff2');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'JetBrains Mono';
-	src: url('https://fonts.gstatic.com/s/jetbrainsmono/v25/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKk.woff2') format('woff2');
-	font-weight: 500;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'JetBrains Mono';
-	src: url('https://fonts.gstatic.com/s/jetbrainsmono/v25/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKk.woff2') format('woff2');
-	font-weight: 700;
+	src: url('https://fonts.gstatic.com/s/jetbrainsmono/v25/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKk.woff2')
+		format('woff2');
+	font-weight: 400 700;
 	font-style: normal;
 	font-display: swap;
 }
 
-* {
+*,
+*::before,
+*::after {
 	box-sizing: border-box;
 	margin: 0;
 	padding: 0;
@@ -80,7 +70,9 @@ html {
 	-moz-osx-font-smoothing: grayscale;
 }
 
-html, body, #svelte {
+html,
+body,
+#svelte {
 	height: 100%;
 	width: 100%;
 }
@@ -135,7 +127,9 @@ a:hover {
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-	* {
+	*,
+	*::before,
+	*::after {
 		animation: none !important;
 		transition: none !important;
 	}

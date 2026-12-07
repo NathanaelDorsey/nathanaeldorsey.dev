@@ -1,58 +1,58 @@
 <script lang="ts">
-	import { getKeybindsForPage } from '$lib/config/profile';
-	import { keybindsStore } from '$lib/stores/keybinds.ts';
-	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import { getKeybindsForPage, type PageKey } from '$lib/config/profile';
+	import { getActiveModal, closeModal } from '../../../routes/mode.svelte';
 
-	let page = $state<'home' | 'capstone'>('home');
 	let modalRef = $state<HTMLDialogElement>();
+	let isOpen = $derived(getActiveModal() === 'keybinds');
 
-	// React to store changes to open/close dialog
-	$effect.root(() => {
-		if ($keybindsStore.isOpen) {
-			modalRef?.showModal();
-		} else {
-			modalRef?.close();
+	let currentPage = $derived.by<PageKey>(() => {
+		if (page.url.pathname.startsWith('/capstone')) return 'capstone';
+		if (page.url.pathname.startsWith('/overview')) return 'overview';
+		return 'home';
+	});
+
+	let keybindGroups = $derived(Object.entries(getKeybindsForPage(currentPage)));
+
+	$effect(() => {
+		if (!modalRef) return;
+		if (isOpen && !modalRef.open) {
+			modalRef.showModal();
+		} else if (!isOpen && modalRef.open) {
+			modalRef.close();
 		}
 	});
 
 	function handleKeydown(e: KeyboardEvent) {
-		if (!$keybindsStore.isOpen) return;
-		if (e.key === 'Escape' || e.key === 'q') {
+		if (e.key === 'q' || e.key === 'Escape') {
 			e.preventDefault();
-			keybindsStore.close();
+			closeModal();
 		}
-	}
-
-	function close() {
-		keybindsStore.close();
 	}
 
 	function handleBackdropClick(e: MouseEvent) {
 		if (e.target === modalRef) {
-			close();
+			closeModal();
 		}
 	}
-
-	onMount(() => {
-		window.addEventListener('keydown', handleKeydown);
-		return () => window.removeEventListener('keydown', handleKeydown);
-	});
 </script>
 
 <dialog
 	class="modal"
 	bind:this={modalRef}
-	aria-modal="true"
 	aria-labelledby="keybinds-title"
+	onclose={closeModal}
+	onkeydown={handleKeydown}
 	onclick={handleBackdropClick}
-	open={$keybindsStore.isOpen}
 >
 	<h2 id="keybinds-title" class="modal-title">Keybinds</h2>
 
 	<div class="modal-content">
-		{#each Object.entries(getKeybindsForPage(page)) as [groupName, group]}
+		{#each keybindGroups as [groupName, group], idx}
 			<div class="keybind-group">
-				<div class="keybind-group-title">{groupName.charAt(0).toUpperCase() + groupName.slice(1)}</div>
+				<div class="keybind-group-title">
+					{groupName.charAt(0).toUpperCase() + groupName.slice(1)}
+				</div>
 				<div class="keybind-list">
 					{#each group as item}
 						<div class="keybind-row">
@@ -62,7 +62,7 @@
 						</div>
 					{/each}
 				</div>
-				{#if groupName !== Object.keys(getKeybindsForPage(page)).pop()}
+				{#if idx < keybindGroups.length - 1}
 					<hr class="group-divider" />
 				{/if}
 			</div>
@@ -85,12 +85,12 @@
 		width: 90vw;
 		max-height: 80vh;
 		overflow: hidden;
-		box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
 		margin: auto;
 	}
 
 	.modal::backdrop {
-		background: rgba(0,0,0,0.7);
+		background: rgba(0, 0, 0, 0.7);
 	}
 
 	.modal-title {
