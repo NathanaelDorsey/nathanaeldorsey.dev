@@ -102,13 +102,6 @@
 			<span>{capstone.location}</span>
 		</div>
 		<div class="text-center text-spider-gray text-sm px-4">{capstone.role}</div>
-		<a
-			href="/"
-			data-sveltekit-reload
-			class="text-spider-blue hover:text-mode-color hover:bg-spider-gray-dk px-2 py-0.5 transition-colors"
-		>
-			← :bprev
-		</a>
 	</div>
 
 	<!-- Description and Links -->
@@ -154,6 +147,14 @@
 			</button>
 		{/each}
 	</div>
+
+	<a
+		href="/"
+		data-sveltekit-reload
+		class="text-spider-blue hover:text-mode-color hover:bg-spider-gray-dk px-2 py-0.5 transition-colors"
+	>
+		← :bprev
+	</a>
 
 	<!-- Help text -->
 	<div class="text-spider-gray text-xs mt-12 mb-4">
