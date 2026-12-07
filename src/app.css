@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	/* Spider-Man theme colors — red dominant, blue secondary */
+	--bg: #1b1d1e;
+	--fg: #e2e2e2;
+	--black: #0a0b0c;
+	--gray: #6e7275;
+	--gray-dk: #242728;
+	--gray-ln: #3a3f42;
+	--blue: #5a7df4;
+	--blue-dk: #1d4fff;
+	--red: #ff4d4d;
+	--red-dk: #e65c5c;
+	--cyan: #6083ff;
+	--magenta: #9d8cff;
+	--orange: #ff884d;
+	--yellow: #e6c85c;
+	--selection: #070e4f;
+	--cursor: #ff4d4d;
+
+	/* Semantic aliases */
+	--card: var(--gray-dk);
+	--border: var(--gray-ln);
+	--muted: var(--gray);
+	--accent: var(--red);
+	--accent-hover: var(--red-dk);
+	--accent-blue: var(--blue);
+	--accent-blue-hover: var(--blue-dk);
+
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--max-width: 100%;
+	--spacing: 1rem;
+
+	/* Status line mode colors */
+	--mode-normal: var(--blue);
+	--mode-insert: var(--red);
+	--mode-visual: var(--magenta);
+	--mode-command: var(--orange);
+	--mode-replace: var(--yellow);
+
+	/* Dynamic mode colors (set via JS) */
+	--mode-color: var(--mode-normal);
+	--mode-foreground: var(--bg);
+}
+
+@font-face {
+	font-family: 'JetBrains Mono';
+	src: url('https://fonts.gstatic.com/s/jetbrainsmono/v25/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKk.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'JetBrains Mono';
+	src: url('https://fonts.gstatic.com/s/jetbrainsmono/v25/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKk.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'JetBrains Mono';
+	src: url('https://fonts.gstatic.com/s/jetbrainsmono/v25/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKk.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-size: 14px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+html, body, #svelte {
+	height: 100%;
+	width: 100%;
+}
+
+body {
+	font-family: var(--font-mono);
+	background-color: var(--bg);
+	color: var(--fg);
+	line-height: 1.6;
+	font-size: 0.85rem;
+}
+
+a {
+	color: var(--blue);
+	text-decoration: none;
+}
+
+a:hover {
+	color: var(--blue-dk);
+}
+
+::selection {
+	background: var(--selection);
+	color: var(--fg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+::-webkit-scrollbar-track {
+	background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+	background: var(--gray-ln);
+	border-radius: 4px;
+	border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--gray);
+}
+::-webkit-scrollbar-corner {
+	background: var(--bg);
+}
+
+/* Focus */
+*:focus-visible {
+	outline: 2px solid var(--red);
+	outline-offset: 1px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+	* {
+		animation: none !important;
+		transition: none !important;
+	}
+}
