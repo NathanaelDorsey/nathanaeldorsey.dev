@@ -28,6 +28,14 @@ export const SHORTCUTS: ShortcutDefinition[] = [
 		action: { type: 'route', path: '/capstone' }
 	},
 	{
+		keys: 'gr',
+		description: 'open Resume',
+		action: {
+			type: 'external',
+			url: 'https://overview.nathanaeldorsey.pages.dev/Nathanael_Dorsey_Resume.pdf'
+		}
+	},
+	{
 		keys: 'ggh',
 		description: 'open GitHub',
 		action: { type: 'external', url: 'https://github.com/NathanaelDorsey' }

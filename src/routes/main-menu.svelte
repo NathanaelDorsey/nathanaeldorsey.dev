@@ -69,6 +69,16 @@
 			href: '/capstone'
 		},
 		{
+			id: 'resume',
+			label: 'Resume',
+			shortcut: 'gr',
+			icon: FileText,
+			hoverClass:
+				'group-hover:text-spider-red group-focus/link:text-spider-red',
+			href: 'https://overview.nathanaeldorsey.pages.dev/Nathanael_Dorsey_Resume.pdf',
+			external: true
+		},
+		{
 			id: 'email',
 			label: 'Contact Me',
 			shortcut: 'gcm',
