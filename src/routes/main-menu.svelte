@@ -119,7 +119,7 @@
 >
 	<Ascii />
 	<p class="text-center lg:text-3xl text-xl text-spider-base bg-mode-color p-3">
-		software engineer · aI & web app security
+		software engineer · ai & web app security
 	</p>
 	<ul
 		class="flex flex-col w-11/12 max-w-lg gap-2 lg:mt-6 mt-2 mb-8 lg:text-[22px] text-base"
