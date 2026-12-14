@@ -11,7 +11,7 @@ export interface VimSectionNavOptions {
 }
 
 export function createVimSectionNav(options: VimSectionNavOptions) {
-	let selectedIndex = $state(0);
+	let selectedIndex = $state(-1);
 	let pendingG = false;
 	let gTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -60,10 +60,12 @@ export function createVimSectionNav(options: VimSectionNavOptions) {
 
 		if (event.key === 'j' || event.key === 'ArrowDown') {
 			event.preventDefault();
-			select(selectedIndex + 1);
+			clearPendingG();
+			select(selectedIndex === -1 ? 0 : selectedIndex + 1);
 		} else if (event.key === 'k' || event.key === 'ArrowUp') {
 			event.preventDefault();
-			select(selectedIndex - 1);
+			clearPendingG();
+			select(selectedIndex === -1 ? options.getCount() - 1 : selectedIndex - 1);
 		} else if (event.key === 'G') {
 			event.preventDefault();
 			select(options.getCount() - 1);
