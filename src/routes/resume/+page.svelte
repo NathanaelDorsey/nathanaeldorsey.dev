@@ -166,12 +166,6 @@ Cloud Security — AWS Security Specialty track, CKS, IaC security (Terraform, C
 					? 'bg-spider-gray-dk border-mode-color'
 					: ''}"
 				onclick={() => nav.select(i)}
-				onkeydown={(e) => {
-					if (e.key === 'Enter' || e.key === ' ') {
-						e.preventDefault();
-						nav.select(i);
-					}
-				}}
 			>
 				<div class="flex flex-row items-baseline gap-2 flex-wrap mb-2">
 					<span class="text-spider-gray shrink-0 select-none">{i + 1}.</span>
