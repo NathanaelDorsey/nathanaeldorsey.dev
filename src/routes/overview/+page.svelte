@@ -32,7 +32,7 @@
 			tabindex={nav.selectedIndex === 0 ? 0 : -1}
 			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
 			0
-				? 'bg-spider-gray-dk border-mode-color'
+				? 'border-mode-color'
 				: ''}"
 			onclick={() => nav.select(0)}
 			onkeydown={(e) => {
@@ -64,7 +64,7 @@
 			tabindex={nav.selectedIndex === 1 ? 0 : -1}
 			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
 			1
-				? 'bg-spider-gray-dk border-mode-color'
+				? 'border-mode-color'
 				: ''}"
 			onclick={() => nav.select(1)}
 			onkeydown={(e) => {
@@ -200,7 +200,7 @@
 			tabindex={nav.selectedIndex === 2 ? 0 : -1}
 			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
 			2
-				? 'bg-spider-gray-dk border-mode-color'
+				? 'border-mode-color'
 				: ''}"
 			onclick={() => nav.select(2)}
 			onkeydown={(e) => {
@@ -251,7 +251,7 @@
 			tabindex={nav.selectedIndex === 3 ? 0 : -1}
 			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
 			3
-				? 'bg-spider-gray-dk border-mode-color'
+				? 'border-mode-color'
 				: ''}"
 			onclick={() => nav.select(3)}
 			onkeydown={(e) => {
@@ -287,7 +287,7 @@
 			tabindex={nav.selectedIndex === 4 ? 0 : -1}
 			class="vim-section group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {nav.selectedIndex ===
 			4
-				? 'bg-spider-gray-dk border-mode-color'
+				? 'border-mode-color'
 				: ''}"
 			onclick={() => nav.select(4)}
 			onkeydown={(e) => {
