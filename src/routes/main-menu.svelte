@@ -75,8 +75,7 @@
 			icon: FileText,
 			hoverClass:
 				'group-hover:text-spider-red group-focus/link:text-spider-red',
-			href: 'https://github.com/NathanaelDorsey/nathanaeldorsey.dev/releases/download/v1.0.0/Nathanael_Dorsey_Resume.pdf',
-			external: true
+			href: '/resume'
 		},
 		{
 			id: 'email',
