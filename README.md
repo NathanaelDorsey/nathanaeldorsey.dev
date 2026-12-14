@@ -99,5 +99,3 @@ Mode colors:
 Static prerendered build (`build/`) via `@sveltejs/adapter-static`, deployed to Cloudflare Pages with `prerender.entries: ['/', '/capstone', '/overview']` in `svelte.config.js`.
 
 ## License
-
-
