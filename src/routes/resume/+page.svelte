@@ -6,15 +6,15 @@
 	import { setFocusedIndex } from '../mode.svelte';
 
 	const resume = {
-		title: 'Nathanael Dorsey',
+		title: 'Nathanael M. Dorsey',
 		subtitle: 'Software Engineer (Java) / Security Engineer',
 		event:
-			"Software Engineer · MS Cyber & Information Security · St. John's University, 2026",
-		date: 'New York, NY',
+			'New York, NY · nathanaeldorsey@gmail.com · linkedin.com/in/nathanael-d · github.com/NathanaelDorsey',
+		date: 'St. John’s University, ABET/NSA Accredited · May 2026 · MS Cyber & Information Security',
 		location: '',
-		role: 'AI Security · Web Application Security · Cloud Security',
+		role: 'BS Computer Science, Cyber Security Systems · May 2024',
 		description:
-			"Software engineer with a focus on the intersection of software engineering and security — building production-grade systems in Java/Spring Boot while specializing in AI security, web application security, and cloud security. Graduate of St. John's University (ABET/NSA accredited).",
+			'Software engineer focused on the intersection of software engineering and security — building production-grade systems in Java while specializing in AI security, web application security, and cloud security.',
 		links: [
 			{
 				label: 'GitHub Repository',
@@ -29,32 +29,72 @@
 			{
 				id: 'education',
 				title: 'Education',
-				content:
-					"St. John's University (ABET/NSA Accredited)\n• MS Cyber & Information Security — May 2026 | GPA: 3.54\n• BS Computer Science, Cyber Security Systems — May 2024 | GPA: 2.97"
+				content: `St. John’s University (ABET/NSA Accredited)
+• MS Cyber & Information Security — May 2026 | GPA: 3.54
+• BS Computer Science, Cyber Security Systems — May 2024
+
+Coursework:
+• Cybersecurity: Digital Forensics, Network Security, Cryptography, Cyber Threat Detection, Secure Software Development
+• Computer Science: Programming Fundamentals (Java), Data Structures, Software Engineering, Software Design Methods
+• Networking & Systems: Computer Networks, Database Management, Web Application Development
+
+Digital Forensics
+• Conducted hands-on forensic and malware analysis using tools like Autopsy, Volatility, Nmap, Wireshark, and VirusTotal
+• Investigated system memory, network activity, and malicious software to identify potential security threats
+• Used virtual machines to analyze malware samples in a controlled environment
+
+Penetration Testing & Ethical Hacking
+• Worked in a team conducting a penetration test and assessing vulnerabilities
+• Focused on reconnaissance using Recon-ng to gather and analyze target information
+• Applied security testing techniques to identify potential risks
+• Developed reports detailing findings and suggested improvements`
 			},
 			{
 				id: 'skills',
 				title: 'Skills',
-				content:
-					'Languages: Java 25/21, TypeScript, Python, Lua, SQL\nJava: Spring Boot 4/3, Spring Security, Spring Data JPA, Flyway, Testcontainers, JUnit 5, jqwik, Lombok, Maven\nFrontend: React 18, Vite, TypeScript, TanStack Query, React Router v6, openapi-fetch, CSS Variables\nSecurity: Burp Suite, MobSF, JADX-GUI, Metasploit, Nmap, OpenVAS, Wireshark, OWASP MASVS/Top 10, CWE mapping, PRISMA\nDevOps/Cloud: Docker, Podman, GitHub Actions, Nginx, MySQL, H2, Flyway, Micrometer/Prometheus/Grafana, Cloudflare Workers\nAI/ML: llama.cpp, local LLM inference, model switching, vision (LLaVA), blink.cmp integration'
+				content: `General Skills:
+GitHub, Linux, MS Office, OWASP Top 10, Risk Assessment, Software/Hardware Computer Installation, Troubleshooting & Repair, Vulnerability Management, Windows
+
+Technical Skills:
+Burp Suite, HTML, Java, JavaScript, Metasploit, Nmap, OpenVAS, Python, SQL, Wireshark`
 			},
 			{
 				id: 'experience',
 				title: 'Experience',
-				content:
-					"Team Captain (Methodology ×4 weeks) + M8 Security Misconfigurations Lead — Mobile Browser Security Capstone (CYB 790)\nAnalyzed 19/20 browsers affected (95%); Janus vuln (35%); 126 M9 storage issues; 34-page IEEE paper, 40 refs.\n\nFront-End Lead — St. John's E-Commerce App\nFull-stack JavaFX/Java/MySQL e-commerce platform. Product listings, cart, transactions. 3-person team."
+				content: `St. John's University — Facilities Student Worker — May 2026
+• Triaged 300–500 WebTMA tickets by urgency, location, request type, and technician availability
+• Responded to 500+ calls while documenting issues, updates, and resolutions in the ticketing system
+• Routed and escalated work orders to appropriate technicians to support timely issue resolution
+• Processed storeroom and purchase orders in WebTMA while maintaining accurate operational records
+
+St. John's University — Men's Basketball Team Manager — March 2024
+• Coordinated daily team operations, including practice setup, equipment readiness, and staff support under the Leadership of Naismith Memorial Hall of Fame Coach Rick Pitino
+• Supported coaches and players during drills, workouts, and team activities
+• Managed inventory of equipment and supplies, optimizing utilization for practices and games
+• Executed setup, breakdown, and procedural tasks to ensure smooth practice and game operations
+
+References provided upon request`
 			},
 			{
 				id: 'projects',
 				title: 'Projects',
-				content:
-					"StormMarket — Production-grade Spring Boot 4.1 e-commerce platform with React 18 + TypeScript frontend. JWT + httpOnly refresh tokens, 188 tests, CI/CD with GitHub Actions.\ncustom_ai.nvim — Local LLM integration for Neovim via llama.cpp. Auto-detects running model, vision support (LLaVA), inline AI completion via blink.cmp.\nMobile Browser Security Capstone — PRISMA systematic review of 20 Android browsers via MobSF/JADX-GUI/Burp Suite.\nSt. John's E-Commerce App — Full-stack JavaFX/Java/MySQL e-commerce platform.\nBankingApplication — Java banking system with checking/savings accounts, SecureAccountManager.\nDSA Bootcamp Java — Active progress through 200+ LeetCode problems."
+				content: `St. John's E-Commerce App
+Technical Skills: Javafx front-end, Java back-end, MYSQL Database
+
+Secure Banking Application
+Technical Skills: Java, object-oriented programming (OOP), custom exception handling, testing, and secure data handling
+
+Single Page Quiz Application
+Technical Skills: HTML, CSS for styling, JavaScript for interactivity, Handlebars for dynamic content rendering`
 			},
 			{
 				id: 'focus',
 				title: 'Focus Areas',
-				content:
-					'AI Security — LLM threat modeling (prompt injection, data poisoning, agent sandboxing), RAG security, guardrails (NeMo, LLM Guard), red teaming (Garak, PromptFoo), AI supply chain (pickle, HF Hub), building LLM/RAG from scratch.\nWeb Application Security — OWASP Top 10 / MASVS, secure coding (Spring Security, JWT, input validation), Burp Suite/PortSwigger, SQLi/XSS/CSRF/SSRF, secure SDLC, CI/CD security gates (SAST/DAST/SCA).\nCloud Security — AWS Security Specialty track, CKS, IaC security (Terraform, Checkov, tfsec, OPA), container/K8s security (Falco, Kyverno, Trivy), CSPM (Prowler, ScoutSuite), AWSGoat/cloudgoat labs.'
+				content: `AI Security — LLM threat modeling (prompt injection, data poisoning, agent sandboxing), RAG security, guardrails (NeMo, LLM Guard), red teaming (Garak, PromptFoo), AI supply chain (pickle, HF Hub), building LLM/RAG from scratch.
+
+Web Application Security — OWASP Top 10 / MASVS, secure coding (Spring Security, JWT, input validation), Burp Suite/PortSwigger, SQLi/XSS/CSRF/SSRF, secure SDLC, CI/CD security gates (SAST/DAST/SCA).
+
+Cloud Security — AWS Security Specialty track, CKS, IaC security (Terraform, Checkov, tfsec, OPA), container/K8s security (Falco, Kyverno, Trivy), CSPM (Prowler, ScoutSuite), AWSGoat/cloudgoat labs.`
 			}
 		]
 	};
@@ -126,6 +166,12 @@
 					? 'bg-spider-gray-dk border-mode-color'
 					: ''}"
 				onclick={() => nav.select(i)}
+				onkeydown={(e) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						nav.select(i);
+					}
+				}}
 			>
 				<div class="flex flex-row items-baseline gap-2 flex-wrap mb-2">
 					<span class="text-spider-gray shrink-0 select-none">{i + 1}.</span>
