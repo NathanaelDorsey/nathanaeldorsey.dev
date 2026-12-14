@@ -171,11 +171,12 @@
 			if (/^[a-z]$/i.test(event.key)) {
 				const char = event.key.toLowerCase();
 
-				// On capstone/overview pages, 'g' is reserved for vim 'gg' chord (jump to top)
+				// On capstone/overview/resume pages, 'g' is reserved for vim 'gg' chord (jump to top)
 				if (
 					char === 'g' &&
 					(page.url.pathname.startsWith('/capstone') ||
-						page.url.pathname.startsWith('/overview'))
+						page.url.pathname.startsWith('/overview') ||
+						page.url.pathname.startsWith('/resume'))
 				) {
 					return;
 				}

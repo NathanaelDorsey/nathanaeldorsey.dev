@@ -1,4 +1,4 @@
-export type PageKey = 'home' | 'capstone' | 'overview';
+export type PageKey = 'home' | 'capstone' | 'overview' | 'resume';
 
 export type ShortcutAction =
 	| { type: 'route'; path: string }
@@ -30,10 +30,7 @@ export const SHORTCUTS: ShortcutDefinition[] = [
 	{
 		keys: 'gr',
 		description: 'open Resume',
-		action: {
-			type: 'external',
-			url: 'https://overview.nathanaeldorsey.pages.dev/Nathanael_Dorsey_Resume.pdf'
-		}
+		action: { type: 'route', path: '/resume' }
 	},
 	{
 		keys: 'ggh',
@@ -91,6 +88,13 @@ export const PAGE_KEYBINDS: Record<'general' | PageKey, KeybindDisplay[]> = {
 		{ keys: 'Enter / o', description: 'open first link' }
 	],
 	overview: [
+		{ keys: 'j / \u2193', description: 'next section' },
+		{ keys: 'k / \u2191', description: 'previous section' },
+		{ keys: 'gg', description: 'jump to top' },
+		{ keys: 'G', description: 'jump to bottom' },
+		{ keys: 'Enter / o', description: 'open first link' }
+	],
+	resume: [
 		{ keys: 'j / \u2193', description: 'next section' },
 		{ keys: 'k / \u2191', description: 'previous section' },
 		{ keys: 'gg', description: 'jump to top' },
