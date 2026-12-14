@@ -11,13 +11,14 @@ export interface VimSectionNavOptions {
 }
 
 export function createVimSectionNav(options: VimSectionNavOptions) {
-	let selectedIndex = $state(0);
+	let selectedIndex = $state<number | undefined>(undefined);
 	let pendingG = false;
 	let gTimer: ReturnType<typeof setTimeout> | undefined;
 
 	function select(index: number) {
 		const max = options.getCount() - 1;
 		if (max < 0) return;
+		if (isNaN(index)) index = 0;
 		selectedIndex = Math.max(0, Math.min(index, max));
 		setFocusedIndex(selectedIndex);
 
@@ -51,7 +52,7 @@ export function createVimSectionNav(options: VimSectionNavOptions) {
 			if (event.key === 'b') {
 				event.preventDefault();
 				if (options.onOpen) {
-					options.onOpen(selectedIndex);
+					options.onOpen(selectedIndex ?? 0);
 				}
 				return;
 			}
@@ -60,10 +61,10 @@ export function createVimSectionNav(options: VimSectionNavOptions) {
 
 		if (event.key === 'j' || event.key === 'ArrowDown') {
 			event.preventDefault();
-			select(selectedIndex + 1);
+			select(selectedIndex ?? -1 + 1);
 		} else if (event.key === 'k' || event.key === 'ArrowUp') {
 			event.preventDefault();
-			select(selectedIndex - 1);
+			select(selectedIndex ?? 0 - 1);
 		} else if (event.key === 'G') {
 			event.preventDefault();
 			select(options.getCount() - 1);
