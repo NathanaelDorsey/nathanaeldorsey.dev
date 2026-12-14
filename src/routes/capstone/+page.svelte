@@ -130,7 +130,7 @@
 				data-vim-section={i}
 				tabindex={isSelected ? 0 : -1}
 				class="group hover:bg-spider-gray-dk transition-colors px-4 py-4 cursor-pointer border border-spider-gray-ln text-left w-full {isSelected
-					? 'bg-spider-gray-dk border-mode-color'
+					? 'border-mode-color'
 					: ''}"
 				onclick={() => nav.select(i)}
 			>
